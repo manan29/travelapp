@@ -40,6 +40,19 @@ const Dashboard = () => {
     }
   };
 
+  const handleDeleteTrip = async (tripId, e) => {
+    e.stopPropagation(); // Prevent card click
+    if (window.confirm('Are you sure you want to delete this trip?')) {
+      try {
+        await axios.delete(`${API}/trips/${tripId}`);
+        toast.success('Trip deleted successfully');
+        fetchTrips();
+      } catch (error) {
+        toast.error('Failed to delete trip');
+      }
+    }
+  };
+
   const handleCreateTrip = async (e) => {
     e.preventDefault();
     try {
