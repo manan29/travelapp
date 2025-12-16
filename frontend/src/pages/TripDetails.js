@@ -402,12 +402,12 @@ const TripDetails = () => {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         <Tabs value={activePhase} onValueChange={setActivePhase} className="w-full">
-          <div className="flex gap-6">
+          <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
             {/* Vertical Sidebar Navigation */}
-            <div className="w-64 flex-shrink-0">
-              <div className="bg-white rounded-2xl border border-gray-100 p-2 sticky top-24" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
+            <div className="w-full lg:w-64 flex-shrink-0">
+              <div className="bg-white rounded-xl lg:rounded-2xl border border-gray-100 p-2 lg:sticky lg:top-24" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
                 <TabsList className="w-full flex flex-col gap-1 bg-transparent p-0 h-auto">
                   <TabsTrigger 
                     data-testid="tab-pre"
