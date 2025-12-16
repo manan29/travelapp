@@ -243,12 +243,50 @@ async def get_trips():
     trips = await db.trips.find({}, {"_id": 0}).to_list(1000)
     return trips
 
+async def fetch_destination_image(trip_id: str, destination: str):
+    """Fetch destination image from Unsplash API"""
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(
+                "https://api.unsplash.com/search/photos",
+                params={
+                    "query": f"{destination} landmark cityscape",
+                    "per_page": 1,
+                    "orientation": "landscape"
+                },
+                headers={"Authorization": "Client-ID VZe803cC7ômOrFyFoKVJxM_ynW8XW3QQATn8jTPgTms"}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("results") and len(data["results"]) > 0:
+                    image_url = data["results"][0]["urls"]["regular"]
+                    await db.trips.update_one(
+                        {"id": trip_id},
+                        {"$set": {"destination_image_url": image_url}}
+                    )
+    except Exception as e:
+        logging.error(f"Failed to fetch image for {destination}: {str(e)}")
+
 @api_router.post("/trips", response_model=Trip)
-async def create_trip(trip_data: TripCreate):
+async def create_trip(trip_data: TripCreate, background_tasks: BackgroundTasks):
     trip = Trip(**trip_data.model_dump())
     doc = trip.model_dump()
     await db.trips.insert_one(doc)
+    
+    # Fetch image in background
+    background_tasks.add_task(fetch_destination_image, trip.id, trip.destination)
+    
     return trip
+
+@api_router.post("/trips/{trip_id}/fetch-image")
+async def trigger_image_fetch(trip_id: str, background_tasks: BackgroundTasks):
+    trip = await db.trips.find_one({"id": trip_id}, {"_id": 0})
+    if not trip:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    
+    background_tasks.add_task(fetch_destination_image, trip_id, trip["destination"])
+    return {"message": "Image fetch triggered"}
 
 @api_router.get("/trips/{trip_id}", response_model=Trip)
 async def get_trip(trip_id: str):
