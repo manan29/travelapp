@@ -164,11 +164,28 @@ async def add_todo(trip_id: str, todo: TodoItem):
         raise HTTPException(status_code=404, detail="Trip not found")
     return result
 
+class TodoUpdate(BaseModel):
+    completed: Optional[bool] = None
+    owner: Optional[str] = None
+
 @api_router.put("/trips/{trip_id}/todos/{todo_id}", response_model=Trip)
-async def update_todo(trip_id: str, todo_id: str, completed: bool):
+async def update_todo(trip_id: str, todo_id: str, update_data: TodoUpdate):
+    update_fields = {}
+    if update_data.completed is not None:
+        update_fields["todos.$.completed"] = update_data.completed
+        if update_data.completed:
+            update_fields["todos.$.completion_date"] = datetime.now(timezone.utc).isoformat()
+        else:
+            update_fields["todos.$.completion_date"] = None
+    if update_data.owner is not None:
+        update_fields["todos.$.owner"] = update_data.owner
+    
+    if not update_fields:
+        raise HTTPException(status_code=400, detail="No fields to update")
+    
     result = await db.trips.find_one_and_update(
         {"id": trip_id, "todos.id": todo_id},
-        {"$set": {"todos.$.completed": completed}},
+        {"$set": update_fields},
         return_document=True,
         projection={"_id": 0}
     )
