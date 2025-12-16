@@ -29,9 +29,8 @@ const TripDetails = () => {
   const [expenseData, setExpenseData] = useState({ 
     amount: '', 
     description: '', 
-    category: 'Food',
-    date: new Date().toISOString().split('T')[0],
-    phase: 'pre'
+    category: 'Food & Dining',
+    date: new Date().toISOString().split('T')[0]
   });
   const [showOwnerDialog, setShowOwnerDialog] = useState(false);
   const [ownerInput, setOwnerInput] = useState('');
