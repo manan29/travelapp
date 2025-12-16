@@ -730,7 +730,7 @@ const TripDetails = () => {
             className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
             onClick={() => setShowDocumentPanel(false)}
           />
-          <div className="fixed top-0 right-0 h-full w-[500px] bg-white shadow-2xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
+          <div className="fixed top-0 right-0 h-full w-full sm:w-[500px] bg-white shadow-2xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
             {/* Panel Header */}
             <div className="flex items-center justify-between p-6 border-b border-gray-200">
               <div>
