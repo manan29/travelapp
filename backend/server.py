@@ -33,6 +33,14 @@ class Expense(BaseModel):
     category: str = "Other"
     date: str = Field(default_factory=lambda: datetime.now(timezone.utc).date().isoformat())
 
+class Document(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    type: Literal["Boarding Pass", "Hotel Voucher", "Flight Ticket", "Visa/Passport", "Insurance", "Other"]
+    file_url: str
+    file_name: str
+    uploaded_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
 class TodoItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
