@@ -390,7 +390,7 @@ const Dashboard = () => {
                 className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
               />
               <p className="text-xs text-[#718096] mt-2">
-                Tip: Search for "{selectedTrip?.destination}" on{' '}
+                Tip: Search for &ldquo;{selectedTrip?.destination}&rdquo; on{' '}
                 <a 
                   href={`https://unsplash.com/s/photos/${selectedTrip?.destination}`}
                   target="_blank"
