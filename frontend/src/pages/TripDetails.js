@@ -376,6 +376,20 @@ const TripDetails = () => {
                             </div>
                             <div className="flex items-center gap-1">
                               <Button
+                                data-testid={`assign-owner-${todo.id}`}
+                                onClick={() => {
+                                  setSelectedTodo(todo);
+                                  setOwnerInput(todo.owner || '');
+                                  setShowOwnerDialog(true);
+                                }}
+                                variant="ghost"
+                                size="sm"
+                                className="text-[#718096] hover:text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg"
+                                title="Assign owner"
+                              >
+                                <User className="w-4 h-4" />
+                              </Button>
+                              <Button
                                 data-testid={`add-expense-${todo.id}`}
                                 onClick={() => {
                                   setSelectedTodo(todo);
