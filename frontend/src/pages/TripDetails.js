@@ -341,87 +341,78 @@ const TripDetails = () => {
 
           <TabsContent value="expenses" className="space-y-6">
             <div className="bg-white rounded-2xl p-6 border border-gray-100" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h2 className="text-xl font-semibold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                    Expense Tracker
-                  </h2>
-                  <div className="flex items-center gap-6 mt-2">
-                    <p className="text-sm text-[#718096]">
-                      Total Spent: <span className="font-bold text-2xl text-[#E36414]">₹{getTotalTripExpenses().toLocaleString('en-IN')}</span>
-                    </p>
-                    {trip?.budget && (
-                      <p className="text-sm text-[#718096]">
-                        Budget: <span className="font-semibold text-[#1A202C]">₹{trip.budget.toLocaleString('en-IN')}</span>
-                        {' '}
-                        <span className={getTotalTripExpenses() > trip.budget ? 'text-red-500 font-medium' : 'text-green-600 font-medium'}>
-                          ({getTotalTripExpenses() > trip.budget ? 'Over' : 'Under'} by ₹{Math.abs(trip.budget - getTotalTripExpenses()).toLocaleString('en-IN')})
-                        </span>
-                      </p>
-                    )}
+              <div className="mb-6">
+                <h2 className="text-2xl font-semibold text-[#1A202C] mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  Expense Summary
+                </h2>
+                <div className="flex items-center gap-8">
+                  <div>
+                    <p className="text-sm text-[#718096]">Total Spent</p>
+                    <p className="font-bold text-3xl text-[#E36414]">₹{getTotalTripExpenses().toLocaleString('en-IN')}</p>
                   </div>
+                  {trip?.budget && (
+                    <div>
+                      <p className="text-sm text-[#718096]">Budget</p>
+                      <p className="font-semibold text-2xl text-[#1A202C]">₹{trip.budget.toLocaleString('en-IN')}</p>
+                      <p className={`text-sm font-medium mt-1 ${getTotalTripExpenses() > trip.budget ? 'text-red-500' : 'text-green-600'}`}>
+                        {getTotalTripExpenses() > trip.budget ? 'Over' : 'Under'} by ₹{Math.abs(trip.budget - getTotalTripExpenses()).toLocaleString('en-IN')}
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <Button
-                  data-testid="add-expense-btn"
-                  onClick={() => setShowExpenseDialog(true)}
-                  className="bg-[#E36414] hover:bg-[#E36414]/90 text-white rounded-lg h-10 px-6"
-                >
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Expense
-                </Button>
               </div>
 
-              {trip?.expenses && trip.expenses.length > 0 ? (
-                <div data-testid="expenses-list" className="space-y-3">
-                  {trip.expenses.map((expense) => (
-                    <div
-                      key={expense.id}
-                      data-testid={`expense-item-${expense.id}`}
-                      className="flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-gray-200 bg-white transition-colors"
-                    >
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-1">
-                          <p className="font-medium text-[#1A202C]">{expense.description}</p>
-                          <span className="text-xs px-2 py-1 bg-gray-100 text-[#718096] rounded">
-                            {expense.category}
-                          </span>
-                          <span className="text-xs text-[#718096]">
-                            {getPhaseLabel(expense.phase)}
-                          </span>
+              {getAllExpenses().length > 0 ? (
+                <div data-testid="expenses-by-category" className="space-y-6">
+                  {Object.entries(getExpensesByCategory()).map(([category, expenses]) => {
+                    const categoryTotal = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+                    return (
+                      <div key={category} className="border border-gray-200 rounded-xl p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <h3 className="font-semibold text-lg text-[#1A202C]">{category}</h3>
+                          <span className="font-bold text-[#E36414]">₹{categoryTotal.toLocaleString('en-IN')}</span>
                         </div>
-                        <p className="text-xs text-[#718096]">
-                          {new Date(expense.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                        </p>
+                        <div className="space-y-2">
+                          {expenses.map((expense) => (
+                            <div
+                              key={expense.id}
+                              data-testid={`expense-item-${expense.id}`}
+                              className="flex items-start justify-between p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
+                            >
+                              <div className="flex-1 min-w-0">
+                                <p className="font-medium text-[#1A202C] mb-1">{expense.description}</p>
+                                <div className="flex items-center gap-2 text-xs text-[#718096]">
+                                  <span className="truncate">Task: {expense.taskName}</span>
+                                  <span>•</span>
+                                  <span>{new Date(expense.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                                  <span>•</span>
+                                  <span className="px-2 py-0.5 bg-white rounded text-[#718096]">{getPhaseLabel(expense.phase)}</span>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-3 ml-4 flex-shrink-0">
+                                <span className="font-semibold text-[#1A202C]">₹{expense.amount.toLocaleString('en-IN')}</span>
+                                <Button
+                                  data-testid={`delete-expense-${expense.id}`}
+                                  onClick={() => handleDeleteExpense(expense.taskId, expense.id)}
+                                  variant="ghost"
+                                  size="sm"
+                                  className="text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg h-8 w-8 p-0"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                      <div className="flex items-center gap-4">
-                        <p className="text-lg font-semibold text-[#E36414]">
-                          ₹{expense.amount.toLocaleString('en-IN')}
-                        </p>
-                        <Button
-                          data-testid={`delete-expense-${expense.id}`}
-                          onClick={() => handleDeleteExpense(expense.id)}
-                          variant="ghost"
-                          size="sm"
-                          className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <div data-testid="empty-expenses" className="text-center py-12">
                   <Receipt className="w-16 h-16 mx-auto text-[#718096] opacity-50 mb-4" />
-                  <p className="text-[#718096] mb-4">No expenses recorded yet</p>
-                  <Button
-                    onClick={() => setShowExpenseDialog(true)}
-                    variant="outline"
-                    className="border-[#E36414] text-[#E36414] hover:bg-[#E36414]/5 rounded-lg"
-                  >
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Your First Expense
-                  </Button>
+                  <p className="text-[#718096] mb-2">No expenses recorded yet</p>
+                  <p className="text-sm text-[#A0AEC0] mb-4">Add expenses to tasks in Pre-Travel, During, or After tabs</p>
                 </div>
               )}
             </div>
