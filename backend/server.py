@@ -115,6 +115,35 @@ ACTION_TEMPLATES = [
 async def root():
     return {"message": "Travel Manager API"}
 
+@api_router.post("/migrate-expenses")
+async def migrate_expenses():
+    """Add category field to existing expenses"""
+    try:
+        trips = await db.trips.find({}).to_list(1000)
+        updated_count = 0
+        
+        for trip in trips:
+            needs_update = False
+            todos = trip.get("todos", [])
+            
+            for todo in todos:
+                if "expenses" in todo and todo["expenses"]:
+                    for expense in todo["expenses"]:
+                        if "category" not in expense:
+                            expense["category"] = "Other"
+                            needs_update = True
+            
+            if needs_update:
+                await db.trips.update_one(
+                    {"id": trip["id"]},
+                    {"$set": {"todos": todos}}
+                )
+                updated_count += 1
+        
+        return {"message": f"Migration complete. Updated {updated_count} trips."}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.get("/trips", response_model=List[Trip])
 async def get_trips():
     trips = await db.trips.find({}, {"_id": 0}).to_list(1000)
