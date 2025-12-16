@@ -40,6 +40,7 @@ class TripCreate(BaseModel):
     end_date: str
     budget: Optional[float] = None
     notes: Optional[str] = None
+    owner: Optional[str] = None
 
 class Trip(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -50,6 +51,8 @@ class Trip(BaseModel):
     end_date: str
     budget: Optional[float] = None
     notes: Optional[str] = None
+    owner: Optional[str] = None
+    shared_with: List[str] = []
     todos: List[TodoItem] = []
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     status: Literal["upcoming", "ongoing", "completed"] = "upcoming"
