@@ -73,6 +73,7 @@ class Trip(BaseModel):
     budget: Optional[float] = None
     notes: Optional[str] = None
     owner: Optional[str] = None
+    destination_image_url: Optional[str] = None
     shared_with: List[str] = []
     todos: List[TodoItem] = []
     documents: List[Document] = []
