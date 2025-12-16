@@ -34,7 +34,8 @@ const TripDetails = () => {
   });
   const [showOwnerDialog, setShowOwnerDialog] = useState(false);
   const [ownerInput, setOwnerInput] = useState('');
-  const [showDocumentDialog, setShowDocumentDialog] = useState(false);
+  const [showDocumentPanel, setShowDocumentPanel] = useState(false);
+  const [showUploadDialog, setShowUploadDialog] = useState(false);
   const [documentFile, setDocumentFile] = useState(null);
   const [documentData, setDocumentData] = useState({
     type: 'Boarding Pass',
