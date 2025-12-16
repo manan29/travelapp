@@ -50,7 +50,7 @@ const Dashboard = () => {
       await axios.post(`${API}/trips`, tripData);
       toast.success('Trip created successfully!');
       setDialogOpen(false);
-      setFormData({ destination: '', country: '', start_date: '', end_date: '', budget: '', notes: '' });
+      setFormData({ destination: '', country: '', start_date: '', end_date: '', budget: '', notes: '', owner: '' });
       fetchTrips();
     } catch (error) {
       toast.error('Failed to create trip');
