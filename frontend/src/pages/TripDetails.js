@@ -328,13 +328,74 @@ const TripDetails = () => {
         </DialogContent>
       </Dialog>
 
+      {/* Share Trip Dialog */}
+      <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
+        <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              <Share2 className="w-6 h-6 text-[#0F4C5C]" />
+              Share Trip
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <form onSubmit={handleShareTrip} className="flex gap-2">
+              <Input
+                data-testid="share-email-input"
+                type="email"
+                value={shareEmail}
+                onChange={(e) => setShareEmail(e.target.value)}
+                placeholder="Enter email address"
+                className="flex-1 h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+              />
+              <Button 
+                data-testid="add-collaborator-btn"
+                type="submit" 
+                className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white h-11 px-6 rounded-lg"
+              >
+                Add
+              </Button>
+            </form>
+
+            {trip?.shared_with && trip.shared_with.length > 0 && (
+              <div className="mt-6">
+                <h3 className="text-sm font-medium text-[#718096] mb-3">Shared with</h3>
+                <div data-testid="shared-users-list" className="space-y-2">
+                  {trip.shared_with.map((email) => (
+                    <div
+                      key={email}
+                      data-testid={`shared-user-${email}`}
+                      className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                    >
+                      <span className="text-sm text-[#1A202C]">{email}</span>
+                      <Button
+                        data-testid={`remove-share-${email}`}
+                        onClick={() => handleRemoveShare(email)}
+                        variant="ghost"
+                        size="sm"
+                        className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg"
+                      >
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(!trip?.shared_with || trip.shared_with.length === 0) && (
+              <p className="text-sm text-[#718096] text-center py-4">No collaborators yet</p>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Visa Requirements Dialog */}
       <Dialog open={showVisaDialog} onOpenChange={setShowVisaDialog}>
-        <DialogContent className="sm:max-w-[700px] bg-white rounded-2xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-[600px] bg-white rounded-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
               <Sparkles className="w-6 h-6 text-[#E36414]" />
-              Visa Requirements for {trip?.country}
+              Visa Info: {trip?.country}
             </DialogTitle>
           </DialogHeader>
           {loadingVisa ? (
@@ -350,7 +411,7 @@ const TripDetails = () => {
               </div>
               <div className="mt-6 pt-4 border-t border-[#B9E6FE]">
                 <p className="text-xs text-[#0C4A6E] opacity-75">
-                  ℹ️ This information is AI-generated. Please verify with official sources before making travel plans.
+                  ℹ️ AI-generated. Verify with official sources.
                 </p>
               </div>
             </div>
