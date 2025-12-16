@@ -100,15 +100,15 @@ const Dashboard = () => {
     <div className="min-h-screen bg-[#F8F9FA]">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-to-br from-[#FF6B35] to-[#F7931E] rounded-xl flex items-center justify-center">
-                <Plane className="w-6 h-6 text-white" />
+            <div className="flex items-center gap-2 sm:gap-3">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-[#FF6B35] to-[#F7931E] rounded-xl flex items-center justify-center">
+                <Plane className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>Nomad Flow</h1>
-                <p className="text-sm text-[#718096]">Your travel companion</p>
+                <h1 className="text-xl sm:text-3xl font-bold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>Nomad Flow</h1>
+                <p className="text-xs sm:text-sm text-[#718096] hidden sm:block">Your travel companion</p>
               </div>
             </div>
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
