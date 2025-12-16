@@ -34,6 +34,13 @@ const TripDetails = () => {
   });
   const [showOwnerDialog, setShowOwnerDialog] = useState(false);
   const [ownerInput, setOwnerInput] = useState('');
+  const [showDocumentDialog, setShowDocumentDialog] = useState(false);
+  const [documentFile, setDocumentFile] = useState(null);
+  const [documentData, setDocumentData] = useState({
+    type: 'Boarding Pass',
+    name: ''
+  });
+  const [uploadingDocument, setUploadingDocument] = useState(false);
 
   useEffect(() => {
     fetchTrip();
