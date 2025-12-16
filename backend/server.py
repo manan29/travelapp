@@ -61,6 +61,7 @@ class TripCreate(BaseModel):
     budget: Optional[float] = None
     notes: Optional[str] = None
     owner: Optional[str] = None
+    destination_image_url: Optional[str] = None
 
 class Trip(BaseModel):
     model_config = ConfigDict(extra="ignore")
