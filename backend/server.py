@@ -197,15 +197,18 @@ async def get_visa_requirements(request: VisaRequest):
         )
         chat.with_model("anthropic", "claude-4-sonnet-20250514")
         
-        prompt = f"""Provide comprehensive visa requirements for Indian citizens traveling to {request.country}. 
-        Include:
-        1. Visa type (Tourist/Business/Visa on Arrival/e-Visa/Visa-free)
-        2. Required documents
-        3. Processing time
-        4. Validity period
-        5. Key tips and important notes
-        
-        Keep it concise and practical. Format in clear sections."""
+        prompt = f"""Provide CONCISE visa requirements for Indian citizens traveling to {request.country}.
+
+Format your response EXACTLY as follows:
+
+**Visa Type:** [Visa on Arrival / e-Visa / Visa Required / Visa-free]
+
+**Requirements Checklist:**
+☐ Valid passport (min 6 months validity)
+☐ [Other specific documents needed]
+☐ [Specific requirements]
+
+Keep it to max 5-6 checklist items. Be brief and actionable."""
         
         user_message = UserMessage(text=prompt)
         response = await chat.send_message(user_message)
