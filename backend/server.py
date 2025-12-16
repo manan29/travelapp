@@ -64,7 +64,6 @@ class Trip(BaseModel):
     owner: Optional[str] = None
     shared_with: List[str] = []
     todos: List[TodoItem] = []
-    expenses: List[Expense] = []
     created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     status: Literal["upcoming", "ongoing", "completed"] = "upcoming"
 
