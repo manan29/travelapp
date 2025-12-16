@@ -392,47 +392,75 @@ const TripDetails = () => {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Tabs value={activePhase} onValueChange={setActivePhase} className="w-full">
-          <TabsList className="w-full justify-start bg-white border border-gray-200 p-1 rounded-xl mb-8">
-            <TabsTrigger 
-              data-testid="tab-pre"
-              value="pre" 
-              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
-            >
-              Pre-Travel
-            </TabsTrigger>
-            <TabsTrigger 
-              data-testid="tab-during"
-              value="during" 
-              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
-            >
-              During Travel
-            </TabsTrigger>
-            <TabsTrigger 
-              data-testid="tab-after"
-              value="after" 
-              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
-            >
-              After Travel
-            </TabsTrigger>
-            <TabsTrigger 
-              data-testid="tab-expenses"
-              value="expenses" 
-              className="flex-1 data-[state=active]:bg-[#E36414] data-[state=active]:text-white rounded-lg"
-            >
-              <Receipt className="w-4 h-4 mr-2" />
-              Expenses
-            </TabsTrigger>
-            <TabsTrigger 
-              data-testid="tab-documents"
-              value="documents" 
-              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
-            >
-              <FileText className="w-4 h-4 mr-2" />
-              Documents
-            </TabsTrigger>
-          </TabsList>
+          <div className="flex gap-6">
+            {/* Vertical Sidebar Navigation */}
+            <div className="w-64 flex-shrink-0">
+              <div className="bg-white rounded-2xl border border-gray-100 p-2 sticky top-24" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
+                <TabsList className="w-full flex flex-col gap-1 bg-transparent p-0 h-auto">
+                  <TabsTrigger 
+                    data-testid="tab-pre"
+                    value="pre" 
+                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
+                  >
+                    <FileCheck className="w-5 h-5 mr-3" />
+                    <div className="flex-1">
+                      <p className="font-medium">Pre-Travel</p>
+                      <p className="text-xs opacity-70">Before departure</p>
+                    </div>
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    data-testid="tab-during"
+                    value="during" 
+                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
+                  >
+                    <Sparkles className="w-5 h-5 mr-3" />
+                    <div className="flex-1">
+                      <p className="font-medium">During Travel</p>
+                      <p className="text-xs opacity-70">On the trip</p>
+                    </div>
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    data-testid="tab-after"
+                    value="after" 
+                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
+                  >
+                    <FileText className="w-5 h-5 mr-3" />
+                    <div className="flex-1">
+                      <p className="font-medium">After Travel</p>
+                      <p className="text-xs opacity-70">Post-trip tasks</p>
+                    </div>
+                  </TabsTrigger>
+                  <div className="h-px bg-gray-200 my-2" />
+                  <TabsTrigger 
+                    data-testid="tab-expenses"
+                    value="expenses" 
+                    className="w-full justify-start data-[state=active]:bg-[#E36414] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#E36414]"
+                  >
+                    <Receipt className="w-5 h-5 mr-3" />
+                    <div className="flex-1">
+                      <p className="font-medium">Expenses</p>
+                      <p className="text-xs opacity-70">Track spending</p>
+                    </div>
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    data-testid="tab-documents"
+                    value="documents" 
+                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
+                  >
+                    <Folder className="w-5 h-5 mr-3" />
+                    <div className="flex-1">
+                      <p className="font-medium">Documents</p>
+                      <p className="text-xs opacity-70">Travel files</p>
+                    </div>
+                  </TabsTrigger>
+                </TabsList>
+              </div>
+            </div>
+
+            {/* Content Area */}
+            <div className="flex-1 min-w-0">
 
           <TabsContent value="documents" className="space-y-6">
             <div className="bg-white rounded-2xl p-6 border border-gray-100" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
