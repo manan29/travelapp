@@ -370,13 +370,21 @@ const TripDetails = () => {
             </div>
             <div className="flex items-center gap-3">
               <Button
+                data-testid="documents-panel-btn"
+                onClick={() => setShowDocumentDialog(true)}
+                className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-11 px-6"
+              >
+                <Folder className="w-4 h-4 mr-2" />
+                Documents ({trip?.documents?.length || 0})
+              </Button>
+              <Button
                 data-testid="share-trip-btn"
                 onClick={() => setShowShareDialog(true)}
                 variant="outline"
                 className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg h-11 px-6"
               >
                 <Share2 className="w-4 h-4 mr-2" />
-                Share Trip
+                Share
               </Button>
               <Button
                 data-testid="check-visa-btn"
