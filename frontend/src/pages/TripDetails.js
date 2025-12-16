@@ -83,13 +83,17 @@ const TripDetails = () => {
     }
   };
 
-  const handleUpdateTodoOwner = async (todoId, owner) => {
+  const handleUpdateTodoOwner = async (e) => {
+    e.preventDefault();
+    if (!selectedTodo || !ownerInput) return;
     try {
-      const response = await axios.put(`${API}/trips/${tripId}/todos/${todoId}`, {
-        owner: owner
+      const response = await axios.put(`${API}/trips/${tripId}/todos/${selectedTodo.id}`, {
+        owner: ownerInput
       });
       setTrip(response.data);
-      toast.success('Owner updated');
+      setOwnerInput('');
+      setShowOwnerDialog(false);
+      toast.success('Owner assigned');
     } catch (error) {
       toast.error('Failed to update owner');
     }
