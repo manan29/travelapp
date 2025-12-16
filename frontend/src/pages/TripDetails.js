@@ -295,6 +295,25 @@ const TripDetails = () => {
     return grouped;
   };
 
+  const toggleFolder = (folderName) => {
+    setExpandedFolders(prev => 
+      prev.includes(folderName) 
+        ? prev.filter(f => f !== folderName)
+        : [...prev, folderName]
+    );
+  };
+
+  const getPhaseIcon = (phase) => {
+    switch(phase) {
+      case 'pre': return FileCheck;
+      case 'during': return Receipt;
+      case 'after': return FileText;
+      case 'expenses': return Receipt;
+      case 'documents': return Folder;
+      default: return FileText;
+    }
+  };
+
   const getPhaseLabel = (phase) => {
     switch (phase) {
       case 'pre': return 'Pre-Travel';
