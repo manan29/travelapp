@@ -312,6 +312,14 @@ const TripDetails = () => {
             >
               After Travel
             </TabsTrigger>
+            <TabsTrigger 
+              data-testid="tab-expenses"
+              value="expenses" 
+              className="flex-1 data-[state=active]:bg-[#E36414] data-[state=active]:text-white rounded-lg"
+            >
+              <Receipt className="w-4 h-4 mr-2" />
+              Expenses
+            </TabsTrigger>
           </TabsList>
 
           {['pre', 'during', 'after'].map((phase) => (
