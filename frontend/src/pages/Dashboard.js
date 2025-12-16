@@ -21,7 +21,8 @@ const Dashboard = () => {
     start_date: '',
     end_date: '',
     budget: '',
-    notes: ''
+    notes: '',
+    owner: ''
   });
 
   useEffect(() => {
