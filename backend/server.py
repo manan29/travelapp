@@ -30,7 +30,9 @@ class Expense(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     amount: float
     description: str
-    date: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    category: str
+    date: str
+    phase: Literal["pre", "during", "after"]
 
 class TodoItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -40,7 +42,6 @@ class TodoItem(BaseModel):
     phase: Literal["pre", "during", "after"]
     owner: Optional[str] = None
     completion_date: Optional[str] = None
-    expenses: List[Expense] = []
 
 class TripCreate(BaseModel):
     destination: str
