@@ -457,6 +457,58 @@ const TripDetails = () => {
         </DialogContent>
       </Dialog>
 
+      {/* Add Expense Dialog */}
+      <Dialog open={showExpenseDialog} onOpenChange={setShowExpenseDialog}>
+        <DialogContent className="sm:max-w-[450px] bg-white rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              <DollarSign className="w-6 h-6 text-[#E36414]" />
+              Add Expense
+            </DialogTitle>
+          </DialogHeader>
+          {selectedTodo && (
+            <div className="mt-4">
+              <p className="text-sm text-[#718096] mb-4">Task: {selectedTodo.text}</p>
+              <form onSubmit={handleAddExpense} className="space-y-4">
+                <div>
+                  <Label htmlFor="expense-amount">Amount (₹)</Label>
+                  <Input
+                    data-testid="expense-amount-input"
+                    id="expense-amount"
+                    type="number"
+                    step="0.01"
+                    value={expenseData.amount}
+                    onChange={(e) => setExpenseData({ ...expenseData, amount: e.target.value })}
+                    placeholder="e.g., 5000"
+                    required
+                    className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="expense-description">Description</Label>
+                  <Input
+                    data-testid="expense-description-input"
+                    id="expense-description"
+                    value={expenseData.description}
+                    onChange={(e) => setExpenseData({ ...expenseData, description: e.target.value })}
+                    placeholder="e.g., Forex card charges"
+                    required
+                    className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                  />
+                </div>
+                <Button 
+                  data-testid="submit-expense-btn"
+                  type="submit" 
+                  className="w-full bg-[#E36414] hover:bg-[#E36414]/90 text-white h-11 rounded-lg"
+                >
+                  Add Expense
+                </Button>
+              </form>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
       {/* Share Trip Dialog */}
       <Dialog open={showShareDialog} onOpenChange={setShowShareDialog}>
         <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
