@@ -43,33 +43,23 @@ const Dashboard = () => {
   const handleCreateTrip = async (e) => {
     e.preventDefault();
     try {
-      // Fetch destination image
-      let destinationImageUrl = null;
-      try {
-        const imageResponse = await axios.get(`https://api.unsplash.com/search/photos`, {
-          params: {
-            query: `${formData.destination} landmark iconic`,
-            per_page: 1,
-            orientation: 'landscape'
-          },
-          headers: {
-            'Authorization': 'Client-ID VZe803cC7ômOrFyFoKVJxM_ynW8XW3QQATn8jTPgTms'
-          }
-        });
-        
-        if (imageResponse.data.results && imageResponse.data.results.length > 0) {
-          destinationImageUrl = imageResponse.data.results[0].urls.regular;
-        }
-      } catch (imgError) {
-        console.log('Could not fetch destination image:', imgError);
-      }
-
       const tripData = {
         ...formData,
-        budget: formData.budget ? parseFloat(formData.budget) : null,
-        destination_image_url: destinationImageUrl
+        budget: formData.budget ? parseFloat(formData.budget) : null
       };
-      await axios.post(`${API}/trips`, tripData);
+      
+      // Create trip first
+      const response = await axios.post(`${API}/trips`, tripData);
+      const tripId = response.data.id;
+      
+      // Then fetch and update image in background
+      try {
+        const imageResponse = await axios.post(`${API}/trips/${tripId}/fetch-image`);
+        // Image will be updated, we'll see it on next refresh
+      } catch (imgError) {
+        console.log('Image fetch in progress');
+      }
+      
       toast.success('Trip created successfully!');
       setDialogOpen(false);
       setFormData({ destination: '', country: '', start_date: '', end_date: '', budget: '', notes: '', owner: '' });
