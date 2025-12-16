@@ -155,6 +155,86 @@ async def migrate_expenses():
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@api_router.post("/trips/{trip_id}/documents")
+async def upload_document(
+    trip_id: str,
+    file: UploadFile = File(...),
+    document_type: str = "Other",
+    document_name: str = ""
+):
+    try:
+        # Create uploads directory if it doesn't exist
+        upload_dir = Path("/app/backend/uploads")
+        upload_dir.mkdir(exist_ok=True)
+        
+        # Generate unique filename
+        file_extension = Path(file.filename).suffix
+        unique_filename = f"{uuid.uuid4()}{file_extension}"
+        file_path = upload_dir / unique_filename
+        
+        # Save file
+        with file_path.open("wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        # Create document record
+        document = Document(
+            name=document_name or file.filename,
+            type=document_type,
+            file_url=f"/api/documents/{unique_filename}",
+            file_name=unique_filename
+        )
+        
+        # Update trip
+        result = await db.trips.find_one_and_update(
+            {"id": trip_id},
+            {"$push": {"documents": document.model_dump()}},
+            return_document=True,
+            projection={"_id": 0}
+        )
+        
+        if not result:
+            raise HTTPException(status_code=404, detail="Trip not found")
+        
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/documents/{filename}")
+async def get_document(filename: str):
+    file_path = Path(f"/app/backend/uploads/{filename}")
+    if not file_path.exists():
+        raise HTTPException(status_code=404, detail="File not found")
+    return FileResponse(file_path)
+
+@api_router.delete("/trips/{trip_id}/documents/{document_id}", response_model=Trip)
+async def delete_document(trip_id: str, document_id: str):
+    # Get trip to find the document
+    trip = await db.trips.find_one({"id": trip_id}, {"_id": 0})
+    if not trip:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    
+    # Find and delete the file
+    documents = trip.get("documents", [])
+    document_to_delete = next((d for d in documents if d["id"] == document_id), None)
+    
+    if document_to_delete:
+        file_path = Path(f"/app/backend/uploads/{document_to_delete['file_name']}")
+        if file_path.exists():
+            file_path.unlink()
+    
+    # Remove from database
+    result = await db.trips.find_one_and_update(
+        {"id": trip_id},
+        {"$pull": {"documents": {"id": document_id}}},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    
+    if not result:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    
+    return result
+
 @api_router.get("/trips", response_model=List[Trip])
 async def get_trips():
     trips = await db.trips.find({}, {"_id": 0}).to_list(1000)
