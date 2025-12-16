@@ -477,6 +477,44 @@ const TripDetails = () => {
         </DialogContent>
       </Dialog>
 
+      {/* Assign Owner Dialog */}
+      <Dialog open={showOwnerDialog} onOpenChange={setShowOwnerDialog}>
+        <DialogContent className="sm:max-w-[450px] bg-white rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              <User className="w-6 h-6 text-[#0F4C5C]" />
+              Assign Owner
+            </DialogTitle>
+          </DialogHeader>
+          {selectedTodo && (
+            <div className="mt-4">
+              <p className="text-sm text-[#718096] mb-4">Task: {selectedTodo.text}</p>
+              <form onSubmit={handleUpdateTodoOwner} className="space-y-4">
+                <div>
+                  <Label htmlFor="owner-name">Owner Name/Email</Label>
+                  <Input
+                    data-testid="owner-name-input"
+                    id="owner-name"
+                    value={ownerInput}
+                    onChange={(e) => setOwnerInput(e.target.value)}
+                    placeholder="e.g., John or john@email.com"
+                    required
+                    className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                  />
+                </div>
+                <Button 
+                  data-testid="submit-owner-btn"
+                  type="submit" 
+                  className="w-full bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white h-11 rounded-lg"
+                >
+                  Assign Owner
+                </Button>
+              </form>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
       {/* Add Expense Dialog */}
       <Dialog open={showExpenseDialog} onOpenChange={setShowExpenseDialog}>
         <DialogContent className="sm:max-w-[450px] bg-white rounded-2xl">
