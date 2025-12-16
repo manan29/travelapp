@@ -7,7 +7,7 @@ import { Checkbox } from '../components/ui/checkbox';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Input } from '../components/ui/input';
-import { ArrowLeft, Plus, Trash2, Sparkles, Loader2, Share2, X } from 'lucide-react';
+import { ArrowLeft, Plus, Trash2, Sparkles, Loader2, Share2, X, DollarSign, User } from 'lucide-react';
 import { toast } from 'sonner';
 
 const TripDetails = () => {
