@@ -766,6 +766,78 @@ const TripDetails = () => {
         </DialogContent>
       </Dialog>
 
+      {/* Upload Document Dialog */}
+      <Dialog open={showDocumentDialog} onOpenChange={setShowDocumentDialog}>
+        <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              <Upload className="w-6 h-6 text-[#0F4C5C]" />
+              Upload Document
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleUploadDocument} className="space-y-4 mt-4">
+            <div>
+              <Label htmlFor="document-type">Document Type</Label>
+              <select
+                data-testid="document-type-select"
+                id="document-type"
+                value={documentData.type}
+                onChange={(e) => setDocumentData({ ...documentData, type: e.target.value })}
+                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none"
+              >
+                <option value="Boarding Pass">Boarding Pass</option>
+                <option value="Hotel Voucher">Hotel Voucher</option>
+                <option value="Flight Ticket">Flight Ticket</option>
+                <option value="Visa/Passport">Visa/Passport</option>
+                <option value="Insurance">Insurance</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <Label htmlFor="document-name">Document Name (Optional)</Label>
+              <Input
+                data-testid="document-name-input"
+                id="document-name"
+                value={documentData.name}
+                onChange={(e) => setDocumentData({ ...documentData, name: e.target.value })}
+                placeholder="e.g., Singapore Airlines Boarding Pass"
+                className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+              />
+            </div>
+            <div>
+              <Label htmlFor="document-file">Select File</Label>
+              <input
+                data-testid="document-file-input"
+                id="document-file"
+                type="file"
+                accept="image/*,.pdf"
+                onChange={(e) => setDocumentFile(e.target.files[0])}
+                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 py-2 focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none file:mr-4 file:py-1 file:px-4 file:rounded file:border-0 file:text-sm file:font-medium file:bg-[#0F4C5C]/10 file:text-[#0F4C5C] hover:file:bg-[#0F4C5C]/20"
+              />
+              <p className="text-xs text-[#718096] mt-2">Supported formats: Images (JPG, PNG) and PDF</p>
+            </div>
+            <Button 
+              data-testid="submit-document-btn"
+              type="submit" 
+              disabled={!documentFile || uploadingDocument}
+              className="w-full bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white h-11 rounded-lg disabled:opacity-50"
+            >
+              {uploadingDocument ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Uploading...
+                </>
+              ) : (
+                <>
+                  <Upload className="w-4 h-4 mr-2" />
+                  Upload Document
+                </>
+              )}
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
+
       {/* Assign Owner Dialog */}
       <Dialog open={showOwnerDialog} onOpenChange={setShowOwnerDialog}>
         <DialogContent className="sm:max-w-[450px] bg-white rounded-2xl">
