@@ -234,6 +234,66 @@ const TripDetails = () => {
     return getAllExpenses().reduce((sum, exp) => sum + exp.amount, 0);
   };
 
+  const handleUploadDocument = async (e) => {
+    e.preventDefault();
+    if (!documentFile) {
+      toast.error('Please select a file');
+      return;
+    }
+
+    setUploadingDocument(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', documentFile);
+      formData.append('document_type', documentData.type);
+      formData.append('document_name', documentData.name || documentFile.name);
+
+      const response = await axios.post(
+        `${API}/trips/${tripId}/documents`,
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
+
+      setTrip(response.data);
+      setDocumentFile(null);
+      setDocumentData({ type: 'Boarding Pass', name: '' });
+      setShowDocumentDialog(false);
+      toast.success('Document uploaded successfully');
+    } catch (error) {
+      toast.error('Failed to upload document');
+    } finally {
+      setUploadingDocument(false);
+    }
+  };
+
+  const handleDeleteDocument = async (documentId) => {
+    try {
+      const response = await axios.delete(
+        `${API}/trips/${tripId}/documents/${documentId}`
+      );
+      setTrip(response.data);
+      toast.success('Document deleted');
+    } catch (error) {
+      toast.error('Failed to delete document');
+    }
+  };
+
+  const getDocumentsByType = () => {
+    if (!trip) return {};
+    const grouped = {};
+    (trip.documents || []).forEach(doc => {
+      if (!grouped[doc.type]) {
+        grouped[doc.type] = [];
+      }
+      grouped[doc.type].push(doc);
+    });
+    return grouped;
+  };
+
   const getPhaseLabel = (phase) => {
     switch (phase) {
       case 'pre': return 'Pre-Travel';
