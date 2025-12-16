@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
-import { ArrowLeft, Plus, Trash2, Sparkles, Loader2, Share2, X, DollarSign, User } from 'lucide-react';
+import { ArrowLeft, Plus, Trash2, Sparkles, Loader2, Share2, X, DollarSign, User, Receipt } from 'lucide-react';
 import { toast } from 'sonner';
 
 const TripDetails = () => {
