@@ -174,6 +174,17 @@ const Dashboard = () => {
                     />
                   </div>
                   <div>
+                    <Label htmlFor="owner">Owner Name/Email</Label>
+                    <Input
+                      data-testid="trip-owner-input"
+                      id="owner"
+                      value={formData.owner}
+                      onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
+                      placeholder="Your name or email"
+                      className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                    />
+                  </div>
+                  <div>
                     <Label htmlFor="notes">Notes</Label>
                     <Textarea
                       data-testid="trip-notes-input"
