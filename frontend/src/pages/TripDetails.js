@@ -721,8 +721,158 @@ const TripDetails = () => {
         </DialogContent>
       </Dialog>
 
+      {/* Documents Side Panel */}
+      {showDocumentPanel && (
+        <>
+          <div 
+            className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
+            onClick={() => setShowDocumentPanel(false)}
+          />
+          <div className="fixed top-0 right-0 h-full w-[500px] bg-white shadow-2xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
+            {/* Panel Header */}
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div>
+                <h2 className="text-2xl font-bold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  Documents
+                </h2>
+                <p className="text-sm text-[#718096] mt-1">
+                  {trip?.documents?.length || 0} file{trip?.documents?.length !== 1 ? 's' : ''} stored
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  data-testid="upload-document-btn"
+                  onClick={() => setShowUploadDialog(true)}
+                  className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-10 px-4"
+                >
+                  <Upload className="w-4 h-4 mr-2" />
+                  Upload
+                </Button>
+                <Button
+                  onClick={() => setShowDocumentPanel(false)}
+                  variant="ghost"
+                  size="sm"
+                  className="hover:bg-gray-100 rounded-lg h-10 w-10 p-0"
+                >
+                  <X className="w-5 h-5" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Panel Content */}
+            <div className="flex-1 overflow-y-auto p-6">
+              {trip?.documents && trip.documents.length > 0 ? (
+                <div data-testid="documents-by-type" className="space-y-3">
+                  {Object.entries(getDocumentsByType()).map(([type, docs]) => {
+                    const isExpanded = expandedFolders.includes(type);
+                    return (
+                      <div key={type} className="border border-gray-200 rounded-xl overflow-hidden">
+                        {/* Folder Header */}
+                        <button
+                          onClick={() => toggleFolder(type)}
+                          className="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"
+                        >
+                          <div className="flex items-center gap-3">
+                            {isExpanded ? (
+                              <FolderOpen className="w-6 h-6 text-[#E36414]" />
+                            ) : (
+                              <Folder className="w-6 h-6 text-[#0F4C5C]" />
+                            )}
+                            <div className="text-left">
+                              <h3 className="font-semibold text-[#1A202C]">{type}</h3>
+                              <p className="text-xs text-[#718096]">{docs.length} file{docs.length !== 1 ? 's' : ''}</p>
+                            </div>
+                          </div>
+                          <div className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`}>
+                            <svg className="w-5 h-5 text-[#718096]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                            </svg>
+                          </div>
+                        </button>
+
+                        {/* Folder Contents */}
+                        {isExpanded && (
+                          <div className="bg-gray-50 border-t border-gray-200 p-4">
+                            <div className="space-y-2">
+                              {docs.map((doc) => {
+                                const isImage = doc.file_name.match(/\.(jpg|jpeg|png|gif|webp)$/i);
+                                return (
+                                  <div
+                                    key={doc.id}
+                                    data-testid={`document-${doc.id}`}
+                                    className="bg-white rounded-lg p-3 border border-gray-200 hover:border-[#0F4C5C]/30 hover:shadow-sm transition-all"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="flex-shrink-0 w-10 h-10 bg-[#0F4C5C]/10 rounded flex items-center justify-center">
+                                        {isImage ? (
+                                          <ImageIcon className="w-5 h-5 text-[#0F4C5C]" />
+                                        ) : (
+                                          <FileText className="w-5 h-5 text-[#0F4C5C]" />
+                                        )}
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                        <p className="font-medium text-sm text-[#1A202C] truncate">{doc.name}</p>
+                                        <p className="text-xs text-[#718096]">
+                                          {new Date(doc.uploaded_at).toLocaleDateString('en-IN', { 
+                                            day: 'numeric', 
+                                            month: 'short'
+                                          })}
+                                        </p>
+                                      </div>
+                                      <div className="flex items-center gap-2">
+                                        <a
+                                          href={`${API.replace('/api', '')}${doc.file_url}`}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="px-3 py-1.5 text-xs font-medium text-[#0F4C5C] hover:bg-[#0F4C5C]/10 rounded transition-colors"
+                                        >
+                                          View
+                                        </a>
+                                        <Button
+                                          onClick={() => handleDeleteDocument(doc.id)}
+                                          variant="ghost"
+                                          size="sm"
+                                          className="h-8 w-8 p-0 text-red-400 hover:text-red-600 hover:bg-red-50 rounded"
+                                        >
+                                          <Trash2 className="w-4 h-4" />
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div data-testid="empty-documents" className="text-center py-16">
+                  <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-[#0F4C5C]/10 to-[#E36414]/10 rounded-2xl flex items-center justify-center">
+                    <Folder className="w-10 h-10 text-[#0F4C5C]" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-[#1A202C] mb-2">No documents yet</h3>
+                  <p className="text-sm text-[#718096] mb-6 max-w-sm mx-auto">
+                    Upload boarding passes, hotel vouchers, tickets, and more
+                  </p>
+                  <Button
+                    onClick={() => setShowUploadDialog(true)}
+                    className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg"
+                  >
+                    <Upload className="w-4 h-4 mr-2" />
+                    Upload Document
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Upload Document Dialog */}
-      <Dialog open={showDocumentDialog} onOpenChange={setShowDocumentDialog}>
+      <Dialog open={showUploadDialog} onOpenChange={setShowUploadDialog}>
         <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
