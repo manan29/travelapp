@@ -113,9 +113,9 @@ const Dashboard = () => {
             </div>
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <DialogTrigger asChild>
-                <Button data-testid="create-trip-btn" className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg shadow-sm h-11 px-6">
-                  <Plus className="w-4 h-4 mr-2" />
-                  Create Trip
+                <Button data-testid="create-trip-btn" className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg shadow-sm h-9 sm:h-11 px-3 sm:px-6 text-sm sm:text-base">
+                  <Plus className="w-4 h-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Create Trip</span>
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
