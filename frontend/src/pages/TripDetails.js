@@ -453,17 +453,6 @@ const TripDetails = () => {
                       <p className="text-xs opacity-70">Track spending</p>
                     </div>
                   </TabsTrigger>
-                  <TabsTrigger 
-                    data-testid="tab-documents"
-                    value="documents" 
-                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
-                  >
-                    <Folder className="w-5 h-5 mr-3" />
-                    <div className="flex-1">
-                      <p className="font-medium">Documents</p>
-                      <p className="text-xs opacity-70">Travel files</p>
-                    </div>
-                  </TabsTrigger>
                 </TabsList>
               </div>
             </div>
