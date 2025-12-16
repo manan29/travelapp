@@ -27,9 +27,9 @@ h1, h2, h3, h4, h5, h6 {
         --card-foreground: 210 11% 15%;
         --popover: 0 0% 100%;
         --popover-foreground: 210 11% 15%;
-        --primary: 192 87% 21%;
+        --primary: 25 95% 53%;
         --primary-foreground: 0 0% 98%;
-        --secondary: 18 91% 49%;
+        --secondary: 280 80% 55%;
         --secondary-foreground: 0 0% 98%;
         --muted: 210 14% 89%;
         --muted-foreground: 215 16% 47%;
@@ -39,7 +39,7 @@ h1, h2, h3, h4, h5, h6 {
         --destructive-foreground: 0 0% 98%;
         --border: 210 14% 89%;
         --input: 210 14% 89%;
-        --ring: 192 87% 21%;
+        --ring: 25 95% 53%;
         --radius: 0.75rem;
     }
 }
