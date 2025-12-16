@@ -424,7 +424,7 @@ const TripDetails = () => {
                   <TabsTrigger 
                     data-testid="tab-during"
                     value="during" 
-                    className="w-full justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35]"
+                    className="w-full lg:w-auto justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-3 lg:px-4 py-2 lg:py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35] whitespace-nowrap"
                   >
                     <Sparkles className="w-5 h-5 mr-3" />
                     <div className="flex-1">
@@ -435,7 +435,7 @@ const TripDetails = () => {
                   <TabsTrigger 
                     data-testid="tab-after"
                     value="after" 
-                    className="w-full justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35]"
+                    className="w-full lg:w-auto justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-3 lg:px-4 py-2 lg:py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35] whitespace-nowrap"
                   >
                     <FileText className="w-5 h-5 mr-3" />
                     <div className="flex-1">
