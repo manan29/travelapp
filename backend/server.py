@@ -179,6 +179,38 @@ async def delete_todo(trip_id: str, todo_id: str):
         raise HTTPException(status_code=404, detail="Trip not found")
     return result
 
+class ShareRequest(BaseModel):
+    email: str
+
+@api_router.post("/trips/{trip_id}/share", response_model=Trip)
+async def share_trip(trip_id: str, share_request: ShareRequest):
+    trip = await db.trips.find_one({"id": trip_id}, {"_id": 0})
+    if not trip:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    
+    shared_with = trip.get("shared_with", [])
+    if share_request.email not in shared_with:
+        result = await db.trips.find_one_and_update(
+            {"id": trip_id},
+            {"$addToSet": {"shared_with": share_request.email}},
+            return_document=True,
+            projection={"_id": 0}
+        )
+        return result
+    return trip
+
+@api_router.delete("/trips/{trip_id}/share/{email}", response_model=Trip)
+async def unshare_trip(trip_id: str, email: str):
+    result = await db.trips.find_one_and_update(
+        {"id": trip_id},
+        {"$pull": {"shared_with": email}},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    return result
+
 @api_router.get("/action-templates", response_model=List[ActionTemplate])
 async def get_action_templates():
     return ACTION_TEMPLATES
