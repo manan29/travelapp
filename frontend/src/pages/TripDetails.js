@@ -1,0 +1,323 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { API } from '../App';
+import { Button } from '../components/ui/button';
+import { Checkbox } from '../components/ui/checkbox';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { ArrowLeft, Plus, Trash2, Sparkles, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
+
+const TripDetails = () => {
+  const { tripId } = useParams();
+  const navigate = useNavigate();
+  const [trip, setTrip] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [activePhase, setActivePhase] = useState('pre');
+  const [actionTemplates, setActionTemplates] = useState([]);
+  const [showTemplates, setShowTemplates] = useState(false);
+  const [visaInfo, setVisaInfo] = useState(null);
+  const [loadingVisa, setLoadingVisa] = useState(false);
+  const [showVisaDialog, setShowVisaDialog] = useState(false);
+
+  useEffect(() => {
+    fetchTrip();
+    fetchActionTemplates();
+  }, [tripId]);
+
+  const fetchTrip = async () => {
+    try {
+      const response = await axios.get(`${API}/trips/${tripId}`);
+      setTrip(response.data);
+    } catch (error) {
+      toast.error('Failed to load trip');
+      navigate('/');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchActionTemplates = async () => {
+    try {
+      const response = await axios.get(`${API}/action-templates`);
+      setActionTemplates(response.data);
+    } catch (error) {
+      toast.error('Failed to load action templates');
+    }
+  };
+
+  const fetchVisaRequirements = async () => {
+    setLoadingVisa(true);
+    setShowVisaDialog(true);
+    try {
+      const response = await axios.post(`${API}/visa-requirements`, {
+        country: trip.country
+      });
+      setVisaInfo(response.data);
+    } catch (error) {
+      toast.error('Failed to fetch visa requirements');
+      setShowVisaDialog(false);
+    } finally {
+      setLoadingVisa(false);
+    }
+  };
+
+  const handleToggleTodo = async (todoId, currentStatus) => {
+    try {
+      const response = await axios.put(`${API}/trips/${tripId}/todos/${todoId}`, null, {
+        params: { completed: !currentStatus }
+      });
+      setTrip(response.data);
+    } catch (error) {
+      toast.error('Failed to update task');
+    }
+  };
+
+  const handleDeleteTodo = async (todoId) => {
+    try {
+      const response = await axios.delete(`${API}/trips/${tripId}/todos/${todoId}`);
+      setTrip(response.data);
+      toast.success('Task deleted');
+    } catch (error) {
+      toast.error('Failed to delete task');
+    }
+  };
+
+  const handleAddTemplate = async (template) => {
+    try {
+      const newTodo = {
+        text: template.text,
+        phase: activePhase,
+        completed: false
+      };
+      const response = await axios.post(`${API}/trips/${tripId}/todos`, newTodo);
+      setTrip(response.data);
+      toast.success('Task added');
+    } catch (error) {
+      toast.error('Failed to add task');
+    }
+  };
+
+  const getPhaseLabel = (phase) => {
+    switch (phase) {
+      case 'pre': return 'Pre-Travel';
+      case 'during': return 'During Travel';
+      case 'after': return 'After Travel';
+      default: return phase;
+    }
+  };
+
+  const getTodosByPhase = (phase) => {
+    if (!trip) return [];
+    return trip.todos.filter(todo => todo.phase === phase);
+  };
+
+  const getTemplatesByPhase = (phase) => {
+    const existingTexts = getTodosByPhase(phase).map(t => t.text.toLowerCase());
+    return actionTemplates
+      .filter(template => template.phase === phase)
+      .filter(template => !existingTexts.includes(template.text.toLowerCase()));
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-[#0F4C5C] animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F8F9FA]">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Button
+                data-testid="back-to-dashboard-btn"
+                onClick={() => navigate('/')}
+                variant="ghost"
+                className="hover:bg-gray-100 text-gray-700 rounded-lg"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </Button>
+              <div>
+                <h1 className="text-3xl font-bold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                  {trip.destination}
+                </h1>
+                <p className="text-sm text-[#718096]">{trip.country}</p>
+              </div>
+            </div>
+            <Button
+              data-testid="check-visa-btn"
+              onClick={fetchVisaRequirements}
+              className="bg-[#E36414] hover:bg-[#E36414]/90 text-white rounded-lg h-11 px-6"
+            >
+              <Sparkles className="w-4 h-4 mr-2" />
+              Check Visa Requirements
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Tabs value={activePhase} onValueChange={setActivePhase} className="w-full">
+          <TabsList className="w-full justify-start bg-white border border-gray-200 p-1 rounded-xl mb-8">
+            <TabsTrigger 
+              data-testid="tab-pre"
+              value="pre" 
+              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
+            >
+              Pre-Travel
+            </TabsTrigger>
+            <TabsTrigger 
+              data-testid="tab-during"
+              value="during" 
+              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
+            >
+              During Travel
+            </TabsTrigger>
+            <TabsTrigger 
+              data-testid="tab-after"
+              value="after" 
+              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
+            >
+              After Travel
+            </TabsTrigger>
+          </TabsList>
+
+          {['pre', 'during', 'after'].map((phase) => (
+            <TabsContent key={phase} value={phase} className="space-y-6">
+              {/* Todo List */}
+              <div className="bg-white rounded-2xl p-6 border border-gray-100" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-xl font-semibold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                    {getPhaseLabel(phase)} Tasks
+                  </h2>
+                  <Button
+                    data-testid="add-tasks-btn"
+                    onClick={() => setShowTemplates(true)}
+                    variant="outline"
+                    className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg h-10"
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Tasks
+                  </Button>
+                </div>
+
+                {getTodosByPhase(phase).length === 0 ? (
+                  <div data-testid="empty-todos" className="text-center py-12">
+                    <p className="text-[#718096] mb-4">No tasks added yet</p>
+                    <Button
+                      onClick={() => setShowTemplates(true)}
+                      variant="outline"
+                      className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg"
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Your First Task
+                    </Button>
+                  </div>
+                ) : (
+                  <div data-testid="todos-list" className="space-y-3">
+                    {getTodosByPhase(phase).map((todo) => (
+                      <div
+                        key={todo.id}
+                        data-testid={`todo-item-${todo.id}`}
+                        className={`todo-item flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-gray-200 transition-colors ${todo.completed ? 'completed bg-gray-50' : 'bg-white'}`}
+                      >
+                        <Checkbox
+                          data-testid={`todo-checkbox-${todo.id}`}
+                          checked={todo.completed}
+                          onCheckedChange={() => handleToggleTodo(todo.id, todo.completed)}
+                          className="border-[#0F4C5C] data-[state=checked]:bg-[#0F4C5C]"
+                        />
+                        <span className={`flex-1 ${todo.completed ? 'line-through text-[#A0AEC0]' : 'text-[#1A202C]'}`}>
+                          {todo.text}
+                        </span>
+                        <Button
+                          data-testid={`delete-todo-${todo.id}`}
+                          onClick={() => handleDeleteTodo(todo.id)}
+                          variant="ghost"
+                          size="sm"
+                          className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </TabsContent>
+          ))}
+        </Tabs>
+      </main>
+
+      {/* Action Templates Dialog */}
+      <Dialog open={showTemplates} onOpenChange={setShowTemplates}>
+        <DialogContent className="sm:max-w-[600px] bg-white rounded-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              Add Tasks to {getPhaseLabel(activePhase)}
+            </DialogTitle>
+          </DialogHeader>
+          <div data-testid="action-templates-list" className="space-y-2 mt-4">
+            {getTemplatesByPhase(activePhase).length === 0 ? (
+              <p className="text-center py-8 text-[#718096]">All common tasks have been added!</p>
+            ) : (
+              getTemplatesByPhase(activePhase).map((template) => (
+                <div
+                  key={template.id}
+                  data-testid={`template-${template.id}`}
+                  onClick={() => handleAddTemplate(template)}
+                  className="action-template-item bg-white border border-gray-100 rounded-xl p-4 flex items-center justify-between cursor-pointer"
+                >
+                  <div className="flex-1">
+                    <p className="font-medium text-[#1A202C]">{template.text}</p>
+                    <p className="text-sm text-[#718096] mt-1">{template.category}</p>
+                  </div>
+                  <Plus className="w-5 h-5 text-[#0F4C5C]" />
+                </div>
+              ))
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Visa Requirements Dialog */}
+      <Dialog open={showVisaDialog} onOpenChange={setShowVisaDialog}>
+        <DialogContent className="sm:max-w-[700px] bg-white rounded-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              <Sparkles className="w-6 h-6 text-[#E36414]" />
+              Visa Requirements for {trip?.country}
+            </DialogTitle>
+          </DialogHeader>
+          {loadingVisa ? (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-8 h-8 text-[#0F4C5C] animate-spin" />
+            </div>
+          ) : visaInfo ? (
+            <div data-testid="visa-info-content" className="visa-info-card bg-[#F0F9FF] border border-[#B9E6FE] rounded-xl p-6 mt-4">
+              <div className="prose prose-sm max-w-none">
+                <div className="text-[#0C4A6E] whitespace-pre-wrap" style={{ lineHeight: '1.8' }}>
+                  {visaInfo.requirements}
+                </div>
+              </div>
+              <div className="mt-6 pt-4 border-t border-[#B9E6FE]">
+                <p className="text-xs text-[#0C4A6E] opacity-75">
+                  ℹ️ This information is AI-generated. Please verify with official sources before making travel plans.
+                </p>
+              </div>
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+export default TripDetails;

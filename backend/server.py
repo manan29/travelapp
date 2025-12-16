@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,10 +6,10 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional, Literal
 import uuid
 from datetime import datetime, timezone
-
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -25,46 +25,192 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+# Models
+class TodoItem(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    text: str
+    completed: bool = False
+    phase: Literal["pre", "during", "after"]
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class TripCreate(BaseModel):
+    destination: str
+    country: str
+    start_date: str
+    end_date: str
+    budget: Optional[float] = None
+    notes: Optional[str] = None
 
-# Add your routes to the router instead of directly to app
+class Trip(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    destination: str
+    country: str
+    start_date: str
+    end_date: str
+    budget: Optional[float] = None
+    notes: Optional[str] = None
+    todos: List[TodoItem] = []
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    status: Literal["upcoming", "ongoing", "completed"] = "upcoming"
+
+class ActionTemplate(BaseModel):
+    id: str
+    text: str
+    phase: Literal["pre", "during", "after"]
+    category: str
+
+class VisaRequest(BaseModel):
+    country: str
+
+# Predefined action templates
+ACTION_TEMPLATES = [
+    {"id": "1", "text": "Exchange currency to local money", "phase": "pre", "category": "Financial"},
+    {"id": "2", "text": "Get forex card from bank", "phase": "pre", "category": "Financial"},
+    {"id": "3", "text": "Purchase international e-SIM card", "phase": "pre", "category": "Connectivity"},
+    {"id": "4", "text": "Complete web check-in for flight", "phase": "pre", "category": "Travel"},
+    {"id": "5", "text": "Apply for visa and documents", "phase": "pre", "category": "Documentation"},
+    {"id": "6", "text": "Get travel insurance policy", "phase": "pre", "category": "Documentation"},
+    {"id": "7", "text": "Book accommodation (hotel/Airbnb)", "phase": "pre", "category": "Booking"},
+    {"id": "8", "text": "Book flight tickets", "phase": "pre", "category": "Booking"},
+    {"id": "9", "text": "Pack luggage and essentials", "phase": "pre", "category": "Packing"},
+    {"id": "10", "text": "Photocopy passport and important documents", "phase": "pre", "category": "Documentation"},
+    {"id": "11", "text": "Get required vaccinations", "phase": "pre", "category": "Health"},
+    {"id": "12", "text": "Inform bank about international travel", "phase": "pre", "category": "Financial"},
+    {"id": "13", "text": "Set up international roaming plan", "phase": "pre", "category": "Connectivity"},
+    {"id": "14", "text": "Download offline maps for destination", "phase": "pre", "category": "Connectivity"},
+    {"id": "15", "text": "Book airport transfer/taxi", "phase": "pre", "category": "Travel"},
+    {"id": "16", "text": "Keep all receipts for expenses", "phase": "during", "category": "Financial"},
+    {"id": "17", "text": "Track daily expenses in budget", "phase": "during", "category": "Financial"},
+    {"id": "18", "text": "Take photos and videos", "phase": "during", "category": "Memories"},
+    {"id": "19", "text": "Try local cuisine and specialties", "phase": "during", "category": "Experience"},
+    {"id": "20", "text": "Save emergency contact numbers", "phase": "during", "category": "Safety"},
+    {"id": "21", "text": "Check-in at hotels/accommodations", "phase": "during", "category": "Accommodation"},
+    {"id": "22", "text": "Visit planned tourist attractions", "phase": "during", "category": "Experience"},
+    {"id": "23", "text": "Buy souvenirs and gifts", "phase": "during", "category": "Shopping"},
+    {"id": "24", "text": "File travel insurance claims if needed", "phase": "after", "category": "Financial"},
+    {"id": "25", "text": "Organize and backup photos/videos", "phase": "after", "category": "Memories"},
+    {"id": "26", "text": "Share travel experiences with friends", "phase": "after", "category": "Social"},
+    {"id": "27", "text": "Unpack and sort belongings", "phase": "after", "category": "Organization"},
+    {"id": "28", "text": "Review and categorize expenses", "phase": "after", "category": "Financial"},
+    {"id": "29", "text": "Write reviews for hotels and restaurants", "phase": "after", "category": "Social"},
+    {"id": "30", "text": "Return borrowed items or equipment", "phase": "after", "category": "Organization"},
+]
+
+# Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Travel Manager API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
+@api_router.get("/trips", response_model=List[Trip])
+async def get_trips():
+    trips = await db.trips.find({}, {"_id": 0}).to_list(1000)
+    return trips
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.post("/trips", response_model=Trip)
+async def create_trip(trip_data: TripCreate):
+    trip = Trip(**trip_data.model_dump())
+    doc = trip.model_dump()
+    await db.trips.insert_one(doc)
+    return trip
+
+@api_router.get("/trips/{trip_id}", response_model=Trip)
+async def get_trip(trip_id: str):
+    trip = await db.trips.find_one({"id": trip_id}, {"_id": 0})
+    if not trip:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    return trip
+
+@api_router.put("/trips/{trip_id}", response_model=Trip)
+async def update_trip(trip_id: str, trip_data: TripCreate):
+    result = await db.trips.find_one_and_update(
+        {"id": trip_id},
+        {"$set": trip_data.model_dump()},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    return result
+
+@api_router.delete("/trips/{trip_id}")
+async def delete_trip(trip_id: str):
+    result = await db.trips.delete_one({"id": trip_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    return {"message": "Trip deleted successfully"}
+
+@api_router.post("/trips/{trip_id}/todos", response_model=Trip)
+async def add_todo(trip_id: str, todo: TodoItem):
+    result = await db.trips.find_one_and_update(
+        {"id": trip_id},
+        {"$push": {"todos": todo.model_dump()}},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    return result
+
+@api_router.put("/trips/{trip_id}/todos/{todo_id}", response_model=Trip)
+async def update_todo(trip_id: str, todo_id: str, completed: bool):
+    result = await db.trips.find_one_and_update(
+        {"id": trip_id, "todos.id": todo_id},
+        {"$set": {"todos.$.completed": completed}},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Trip or todo not found")
+    return result
+
+@api_router.delete("/trips/{trip_id}/todos/{todo_id}", response_model=Trip)
+async def delete_todo(trip_id: str, todo_id: str):
+    result = await db.trips.find_one_and_update(
+        {"id": trip_id},
+        {"$pull": {"todos": {"id": todo_id}}},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    return result
+
+@api_router.get("/action-templates", response_model=List[ActionTemplate])
+async def get_action_templates():
+    return ACTION_TEMPLATES
+
+@api_router.post("/visa-requirements")
+async def get_visa_requirements(request: VisaRequest):
+    try:
+        api_key = os.environ.get('EMERGENT_LLM_KEY')
+        if not api_key:
+            raise HTTPException(status_code=500, detail="API key not configured")
+        
+        chat = LlmChat(
+            api_key=api_key,
+            session_id=str(uuid.uuid4()),
+            system_message="You are a helpful travel assistant specializing in visa requirements for Indian travelers."
+        )
+        chat.with_model("anthropic", "claude-4-sonnet-20250514")
+        
+        prompt = f"""Provide comprehensive visa requirements for Indian citizens traveling to {request.country}. 
+        Include:
+        1. Visa type (Tourist/Business/Visa on Arrival/e-Visa/Visa-free)
+        2. Required documents
+        3. Processing time
+        4. Validity period
+        5. Key tips and important notes
+        
+        Keep it concise and practical. Format in clear sections."""
+        
+        user_message = UserMessage(text=prompt)
+        response = await chat.send_message(user_message)
+        
+        return {"requirements": response, "country": request.country}
+    except Exception as e:
+        logging.error(f"Error getting visa requirements: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to fetch visa requirements: {str(e)}")
 
 # Include the router in the main app
 app.include_router(api_router)
