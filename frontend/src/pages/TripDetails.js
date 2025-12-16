@@ -23,6 +23,9 @@ const TripDetails = () => {
   const [showVisaDialog, setShowVisaDialog] = useState(false);
   const [showShareDialog, setShowShareDialog] = useState(false);
   const [shareEmail, setShareEmail] = useState('');
+  const [showExpenseDialog, setShowExpenseDialog] = useState(false);
+  const [selectedTodo, setSelectedTodo] = useState(null);
+  const [expenseData, setExpenseData] = useState({ amount: '', description: '' });
 
   useEffect(() => {
     fetchTrip();
