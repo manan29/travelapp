@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Textarea } from '../components/ui/textarea';
-import { Plane, MapPin, Calendar, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { Plane, MapPin, Calendar, Plus, Sparkles, Trash2, ImageIcon } from 'lucide-react';
 import { toast } from 'sonner';
 
 const Dashboard = () => {
