@@ -71,12 +71,24 @@ const TripDetails = () => {
 
   const handleToggleTodo = async (todoId, currentStatus) => {
     try {
-      const response = await axios.put(`${API}/trips/${tripId}/todos/${todoId}`, null, {
-        params: { completed: !currentStatus }
+      const response = await axios.put(`${API}/trips/${tripId}/todos/${todoId}`, {
+        completed: !currentStatus
       });
       setTrip(response.data);
     } catch (error) {
       toast.error('Failed to update task');
+    }
+  };
+
+  const handleUpdateTodoOwner = async (todoId, owner) => {
+    try {
+      const response = await axios.put(`${API}/trips/${tripId}/todos/${todoId}`, {
+        owner: owner
+      });
+      setTrip(response.data);
+      toast.success('Owner updated');
+    } catch (error) {
+      toast.error('Failed to update owner');
     }
   };
 
