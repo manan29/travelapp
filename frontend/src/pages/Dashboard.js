@@ -368,6 +368,84 @@ const Dashboard = () => {
           </div>
         )}
       </main>
+
+      {/* Add Image Dialog */}
+      <Dialog open={showImageDialog} onOpenChange={setShowImageDialog}>
+        <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
+              <ImageIcon className="w-6 h-6 text-[#FF6B35]" />
+              Add Trip Image
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <Label htmlFor="image-url">Image URL</Label>
+              <Input
+                data-testid="image-url-input"
+                id="image-url"
+                value={imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+                placeholder="https://images.unsplash.com/photo-..."
+                className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
+              />
+              <p className="text-xs text-[#718096] mt-2">
+                Tip: Search for "{selectedTrip?.destination}" on{' '}
+                <a 
+                  href={`https://unsplash.com/s/photos/${selectedTrip?.destination}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#FF6B35] hover:underline"
+                >
+                  Unsplash.com
+                </a>
+                , right-click on an image, and copy image address
+              </p>
+            </div>
+            
+            {imageUrl && (
+              <div className="mt-4">
+                <Label>Preview</Label>
+                <div 
+                  className="mt-2 h-48 rounded-xl bg-cover bg-center border border-gray-200"
+                  style={{ 
+                    backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url(${imageUrl})`
+                  }}
+                >
+                  <div className="flex items-end h-full p-4">
+                    <div className="text-white">
+                      <h3 className="text-2xl font-bold drop-shadow-lg" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                        {selectedTrip?.destination}
+                      </h3>
+                      <p className="text-sm opacity-90 drop-shadow">{selectedTrip?.country}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="flex gap-3">
+              <Button 
+                onClick={() => setShowImageDialog(false)}
+                variant="outline"
+                className="flex-1 h-11 rounded-lg"
+              >
+                Cancel
+              </Button>
+              <Button 
+                data-testid="save-image-btn"
+                onClick={handleSaveImage}
+                disabled={!imageUrl || uploadingImage}
+                className="flex-1 bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white h-11 rounded-lg disabled:opacity-50"
+              >
+                {uploadingImage ? 'Saving...' : 'Save Image'}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Toaster position="top-right" richColors />
     </div>
   );
 };
