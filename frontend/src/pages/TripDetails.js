@@ -780,6 +780,8 @@ const TripDetails = () => {
               </div>
             </TabsContent>
           ))}
+            </div>
+          </div>
         </Tabs>
       </main>
 
