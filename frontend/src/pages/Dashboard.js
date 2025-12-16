@@ -301,14 +301,14 @@ const Dashboard = () => {
                         <p className="text-xs sm:text-sm opacity-90 drop-shadow">{trip.country}</p>
                       </div>
                     </div>
-                    <div className="p-6">
-                      <div className="flex items-center gap-2 text-sm text-[#718096] mb-4">
-                        <Calendar className="w-4 h-4" />
-                        <span>{formatDate(trip.start_date)} - {formatDate(trip.end_date)}</span>
+                    <div className="p-4 sm:p-6">
+                      <div className="flex items-center gap-2 text-xs sm:text-sm text-[#718096] mb-4">
+                        <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        <span className="truncate">{formatDate(trip.start_date)} - {formatDate(trip.end_date)}</span>
                       </div>
                       {totalTodos > 0 && (
-                        <div className="pt-4 border-t border-gray-100">
-                          <div className="flex items-center justify-between text-sm">
+                        <div className="pt-3 sm:pt-4 border-t border-gray-100">
+                          <div className="flex items-center justify-between text-xs sm:text-sm">
                             <span className="text-[#718096]">Tasks Progress</span>
                             <span className="font-medium text-[#FF6B35]">{completedTodos}/{totalTodos}</span>
                           </div>
