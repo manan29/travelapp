@@ -268,11 +268,11 @@ const Dashboard = () => {
                     key={trip.id}
                     data-testid={`trip-card-${trip.id}`}
                     onClick={() => navigate(`/trip/${trip.id}`)}
-                    className="trip-card bg-white border border-gray-100 rounded-2xl overflow-hidden cursor-pointer group"
+                    className="trip-card bg-white border border-gray-100 rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer group relative"
                     style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)' }}
                   >
                     <div 
-                      className="h-48 relative overflow-hidden"
+                      className="h-40 sm:h-48 relative overflow-hidden"
                       style={{
                         backgroundImage: trip.destination_image_url 
                           ? `linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url(${trip.destination_image_url})`
@@ -281,16 +281,24 @@ const Dashboard = () => {
                         backgroundPosition: 'center'
                       }}
                     >
-                      <div className="absolute top-4 right-4">
-                        <span className={`text-xs font-medium px-3 py-1 rounded-full backdrop-blur-sm ${getStatusColor(status)} border border-white/20`}>
+                      <div className="absolute top-3 sm:top-4 right-3 sm:right-4 flex items-center gap-2">
+                        <button
+                          data-testid={`delete-trip-${trip.id}`}
+                          onClick={(e) => handleDeleteTrip(trip.id, e)}
+                          className="opacity-0 group-hover:opacity-100 transition-opacity p-2 bg-red-500 hover:bg-red-600 rounded-full backdrop-blur-sm"
+                          title="Delete trip"
+                        >
+                          <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+                        </button>
+                        <span className={`text-xs font-medium px-2 sm:px-3 py-1 rounded-full backdrop-blur-sm ${getStatusColor(status)} border border-white/20`}>
                           {status.charAt(0).toUpperCase() + status.slice(1)}
                         </span>
                       </div>
-                      <div className="absolute bottom-4 left-4 text-white">
-                        <h3 className="text-2xl font-bold drop-shadow-lg" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                      <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 text-white">
+                        <h3 className="text-xl sm:text-2xl font-bold drop-shadow-lg" style={{ fontFamily: 'Outfit, sans-serif' }}>
                           {trip.destination}
                         </h3>
-                        <p className="text-sm opacity-90 drop-shadow">{trip.country}</p>
+                        <p className="text-xs sm:text-sm opacity-90 drop-shadow">{trip.country}</p>
                       </div>
                     </div>
                     <div className="p-6">
