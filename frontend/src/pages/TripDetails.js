@@ -408,7 +408,7 @@ const TripDetails = () => {
             {/* Vertical Sidebar Navigation */}
             <div className="w-full lg:w-64 flex-shrink-0">
               <div className="bg-white rounded-xl lg:rounded-2xl border border-gray-100 p-2 lg:sticky lg:top-24" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
-                <TabsList className="w-full flex flex-col gap-1 bg-transparent p-0 h-auto">
+                <TabsList className="w-full flex flex-row lg:flex-col gap-1 bg-transparent p-0 h-auto overflow-x-auto lg:overflow-x-visible">
                   <TabsTrigger 
                     data-testid="tab-pre"
                     value="pre" 
