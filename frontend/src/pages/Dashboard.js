@@ -291,15 +291,6 @@ const Dashboard = () => {
                       </div>
                     </div>
                     <div className="p-6">
-                      <div className="flex items-start gap-3 mb-4">
-                        <MapPin className="w-5 h-5 text-[#0F4C5C] mt-1 flex-shrink-0" />
-                        <div>
-                          <h3 className="text-xl font-semibold text-[#1A202C] mb-1" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                            {trip.destination}
-                          </h3>
-                          <p className="text-sm text-[#718096]">{trip.country}</p>
-                        </div>
-                      </div>
                       <div className="flex items-center gap-2 text-sm text-[#718096] mb-4">
                         <Calendar className="w-4 h-4" />
                         <span>{formatDate(trip.start_date)} - {formatDate(trip.end_date)}</span>
