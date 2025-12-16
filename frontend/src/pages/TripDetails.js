@@ -41,6 +41,7 @@ const TripDetails = () => {
     name: ''
   });
   const [uploadingDocument, setUploadingDocument] = useState(false);
+  const [expandedFolders, setExpandedFolders] = useState([]);
 
   useEffect(() => {
     fetchTrip();
