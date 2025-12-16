@@ -257,7 +257,7 @@ const Dashboard = () => {
               <h2 className="text-2xl font-semibold text-[#1A202C] mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>Your Trips</h2>
               <p className="text-[#718096]">Manage all your travel plans in one place</p>
             </div>
-            <div data-testid="trips-grid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div data-testid="trips-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {trips.map((trip) => {
                 const status = getTripStatus(trip.start_date, trip.end_date);
                 const completedTodos = trip.todos.filter(t => t.completed).length;
