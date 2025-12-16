@@ -412,13 +412,14 @@ const TripDetails = () => {
                   <TabsTrigger 
                     data-testid="tab-pre"
                     value="pre" 
-                    className="w-full justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35]"
+                    className="w-full lg:w-auto justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-3 lg:px-4 py-2 lg:py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35] whitespace-nowrap"
                   >
-                    <FileCheck className="w-5 h-5 mr-3" />
-                    <div className="flex-1">
-                      <p className="font-medium">Pre-Travel</p>
+                    <FileCheck className="w-4 h-4 lg:w-5 lg:h-5 lg:mr-3" />
+                    <div className="flex-1 hidden lg:block">
+                      <p className="font-medium text-sm">Pre-Travel</p>
                       <p className="text-xs opacity-70">Before departure</p>
                     </div>
+                    <span className="lg:hidden ml-2 text-sm font-medium">Pre</span>
                   </TabsTrigger>
                   <TabsTrigger 
                     data-testid="tab-during"
