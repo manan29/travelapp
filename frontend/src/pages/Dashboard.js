@@ -315,6 +315,14 @@ const Dashboard = () => {
                     >
                       <div className="absolute top-3 sm:top-4 right-3 sm:right-4 flex items-center gap-2">
                         <button
+                          data-testid={`add-image-${trip.id}`}
+                          onClick={(e) => handleAddImage(trip, e)}
+                          className="opacity-0 group-hover:opacity-100 transition-opacity p-2 bg-[#FF6B35] hover:bg-[#F7931E] rounded-full backdrop-blur-sm"
+                          title="Add/change image"
+                        >
+                          <ImageIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+                        </button>
+                        <button
                           data-testid={`delete-trip-${trip.id}`}
                           onClick={(e) => handleDeleteTrip(trip.id, e)}
                           className="opacity-0 group-hover:opacity-100 transition-opacity p-2 bg-red-500 hover:bg-red-600 rounded-full backdrop-blur-sm"
