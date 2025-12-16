@@ -27,6 +27,8 @@ const TripDetails = () => {
   const [showExpenseDialog, setShowExpenseDialog] = useState(false);
   const [selectedTodo, setSelectedTodo] = useState(null);
   const [expenseData, setExpenseData] = useState({ amount: '', description: '' });
+  const [showOwnerDialog, setShowOwnerDialog] = useState(false);
+  const [ownerInput, setOwnerInput] = useState('');
 
   useEffect(() => {
     fetchTrip();
