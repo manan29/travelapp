@@ -239,36 +239,29 @@ async def unshare_trip(trip_id: str, email: str):
         raise HTTPException(status_code=404, detail="Trip not found")
     return result
 
-@api_router.post("/trips/{trip_id}/todos/{todo_id}/expenses", response_model=Trip)
-async def add_expense(trip_id: str, todo_id: str, expense: Expense):
+@api_router.post("/trips/{trip_id}/expenses", response_model=Trip)
+async def add_expense(trip_id: str, expense: Expense):
     result = await db.trips.find_one_and_update(
-        {"id": trip_id, "todos.id": todo_id},
-        {"$push": {"todos.$.expenses": expense.model_dump()}},
+        {"id": trip_id},
+        {"$push": {"expenses": expense.model_dump()}},
         return_document=True,
         projection={"_id": 0}
     )
     if not result:
-        raise HTTPException(status_code=404, detail="Trip or todo not found")
+        raise HTTPException(status_code=404, detail="Trip not found")
     return result
 
-@api_router.delete("/trips/{trip_id}/todos/{todo_id}/expenses/{expense_id}", response_model=Trip)
-async def delete_expense(trip_id: str, todo_id: str, expense_id: str):
-    trip = await db.trips.find_one({"id": trip_id}, {"_id": 0})
-    if not trip:
+@api_router.delete("/trips/{trip_id}/expenses/{expense_id}", response_model=Trip)
+async def delete_expense(trip_id: str, expense_id: str):
+    result = await db.trips.find_one_and_update(
+        {"id": trip_id},
+        {"$pull": {"expenses": {"id": expense_id}}},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    if not result:
         raise HTTPException(status_code=404, detail="Trip not found")
-    
-    for todo in trip.get("todos", []):
-        if todo["id"] == todo_id:
-            updated_expenses = [e for e in todo.get("expenses", []) if e["id"] != expense_id]
-            result = await db.trips.find_one_and_update(
-                {"id": trip_id, "todos.id": todo_id},
-                {"$set": {"todos.$.expenses": updated_expenses}},
-                return_document=True,
-                projection={"_id": 0}
-            )
-            return result
-    
-    raise HTTPException(status_code=404, detail="Todo not found")
+    return result
 
 @api_router.get("/action-templates", response_model=List[ActionTemplate])
 async def get_action_templates():
