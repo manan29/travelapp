@@ -57,6 +57,34 @@ const Dashboard = () => {
     }
   };
 
+  const handleAddImage = (trip, e) => {
+    e.stopPropagation();
+    setSelectedTrip(trip);
+    setImageUrl(trip.destination_image_url || '');
+    setShowImageDialog(true);
+  };
+
+  const handleSaveImage = async () => {
+    if (!selectedTrip || !imageUrl) return;
+    
+    setUploadingImage(true);
+    try {
+      await axios.put(`${API}/trips/${selectedTrip.id}`, {
+        ...selectedTrip,
+        destination_image_url: imageUrl
+      });
+      toast.success('Image updated successfully');
+      setShowImageDialog(false);
+      setImageUrl('');
+      setSelectedTrip(null);
+      fetchTrips();
+    } catch (error) {
+      toast.error('Failed to update image');
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
   const handleCreateTrip = async (e) => {
     e.preventDefault();
     try {
