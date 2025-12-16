@@ -30,7 +30,7 @@ class Expense(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     amount: float
     description: str
-    category: str
+    category: str = "Other"
     date: str = Field(default_factory=lambda: datetime.now(timezone.utc).date().isoformat())
 
 class TodoItem(BaseModel):
