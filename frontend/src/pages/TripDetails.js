@@ -263,7 +263,7 @@ const TripDetails = () => {
       setTrip(response.data);
       setDocumentFile(null);
       setDocumentData({ type: 'Boarding Pass', name: '' });
-      setShowDocumentDialog(false);
+      setShowUploadDialog(false);
       toast.success('Document uploaded successfully');
     } catch (error) {
       toast.error('Failed to upload document');
