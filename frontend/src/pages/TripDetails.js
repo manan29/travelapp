@@ -174,17 +174,31 @@ const TripDetails = () => {
                 <h1 className="text-3xl font-bold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
                   {trip.destination}
                 </h1>
-                <p className="text-sm text-[#718096]">{trip.country}</p>
+                <p className="text-sm text-[#718096]">
+                  {trip.country}
+                  {trip.owner && <span className="ml-2">• Owner: {trip.owner}</span>}
+                </p>
               </div>
             </div>
-            <Button
-              data-testid="check-visa-btn"
-              onClick={fetchVisaRequirements}
-              className="bg-[#E36414] hover:bg-[#E36414]/90 text-white rounded-lg h-11 px-6"
-            >
-              <Sparkles className="w-4 h-4 mr-2" />
-              Check Visa Requirements
-            </Button>
+            <div className="flex items-center gap-3">
+              <Button
+                data-testid="share-trip-btn"
+                onClick={() => setShowShareDialog(true)}
+                variant="outline"
+                className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg h-11 px-6"
+              >
+                <Share2 className="w-4 h-4 mr-2" />
+                Share Trip
+              </Button>
+              <Button
+                data-testid="check-visa-btn"
+                onClick={fetchVisaRequirements}
+                className="bg-[#E36414] hover:bg-[#E36414]/90 text-white rounded-lg h-11 px-6"
+              >
+                <Sparkles className="w-4 h-4 mr-2" />
+                Check Visa
+              </Button>
+            </div>
           </div>
         </div>
       </header>
