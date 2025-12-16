@@ -372,7 +372,7 @@ const TripDetails = () => {
             <div className="flex items-center gap-3">
               <Button
                 data-testid="documents-panel-btn"
-                onClick={() => setShowDocumentDialog(true)}
+                onClick={() => setShowDocumentPanel(true)}
                 className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-11 px-6"
               >
                 <Folder className="w-4 h-4 mr-2" />
