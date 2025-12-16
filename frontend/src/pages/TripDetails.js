@@ -339,7 +339,7 @@ const TripDetails = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-[#0F4C5C] animate-spin" />
+        <Loader2 className="w-8 h-8 text-[#FF6B35] animate-spin" />
       </div>
     );
   }
@@ -373,7 +373,7 @@ const TripDetails = () => {
               <Button
                 data-testid="documents-panel-btn"
                 onClick={() => setShowDocumentPanel(true)}
-                className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-11 px-6"
+                className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg h-11 px-6"
               >
                 <Folder className="w-4 h-4 mr-2" />
                 Documents ({trip?.documents?.length || 0})
@@ -382,7 +382,7 @@ const TripDetails = () => {
                 data-testid="share-trip-btn"
                 onClick={() => setShowShareDialog(true)}
                 variant="outline"
-                className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg h-11 px-6"
+                className="border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35]/5 rounded-lg h-11 px-6"
               >
                 <Share2 className="w-4 h-4 mr-2" />
                 Share
@@ -411,7 +411,7 @@ const TripDetails = () => {
                   <TabsTrigger 
                     data-testid="tab-pre"
                     value="pre" 
-                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
+                    className="w-full justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35]"
                   >
                     <FileCheck className="w-5 h-5 mr-3" />
                     <div className="flex-1">
@@ -422,7 +422,7 @@ const TripDetails = () => {
                   <TabsTrigger 
                     data-testid="tab-during"
                     value="during" 
-                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
+                    className="w-full justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35]"
                   >
                     <Sparkles className="w-5 h-5 mr-3" />
                     <div className="flex-1">
@@ -433,7 +433,7 @@ const TripDetails = () => {
                   <TabsTrigger 
                     data-testid="tab-after"
                     value="after" 
-                    className="w-full justify-start data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#0F4C5C]"
+                    className="w-full justify-start data-[state=active]:bg-[#FF6B35] data-[state=active]:text-white rounded-lg px-4 py-3 text-left hover:bg-gray-50 data-[state=active]:hover:bg-[#FF6B35]"
                   >
                     <FileText className="w-5 h-5 mr-3" />
                     <div className="flex-1">
@@ -551,7 +551,7 @@ const TripDetails = () => {
                     data-testid="add-tasks-btn"
                     onClick={() => setShowTemplates(true)}
                     variant="outline"
-                    className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg h-10"
+                    className="border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35]/5 rounded-lg h-10"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add Tasks
@@ -564,7 +564,7 @@ const TripDetails = () => {
                     <Button
                       onClick={() => setShowTemplates(true)}
                       variant="outline"
-                      className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg"
+                      className="border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35]/5 rounded-lg"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Add Your First Task
@@ -586,7 +586,7 @@ const TripDetails = () => {
                               data-testid={`todo-checkbox-${todo.id}`}
                               checked={todo.completed}
                               onCheckedChange={() => handleToggleTodo(todo.id, todo.completed)}
-                              className="border-[#0F4C5C] data-[state=checked]:bg-[#0F4C5C] mt-1"
+                              className="border-[#FF6B35] data-[state=checked]:bg-[#FF6B35] mt-1"
                             />
                             <div className="flex-1 min-w-0">
                               <p className={`${todo.completed ? 'line-through text-[#A0AEC0]' : 'text-[#1A202C]'} mb-2`}>
@@ -661,7 +661,7 @@ const TripDetails = () => {
                                 }}
                                 variant="ghost"
                                 size="sm"
-                                className="text-[#718096] hover:text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg"
+                                className="text-[#718096] hover:text-[#FF6B35] hover:bg-[#FF6B35]/5 rounded-lg"
                                 title="Assign owner"
                               >
                                 <User className="w-4 h-4" />
@@ -713,7 +713,7 @@ const TripDetails = () => {
                     <p className="font-medium text-[#1A202C]">{template.text}</p>
                     <p className="text-sm text-[#718096] mt-1">{template.category}</p>
                   </div>
-                  <Plus className="w-5 h-5 text-[#0F4C5C]" />
+                  <Plus className="w-5 h-5 text-[#FF6B35]" />
                 </div>
               ))
             )}
@@ -743,7 +743,7 @@ const TripDetails = () => {
                 <Button
                   data-testid="upload-document-btn"
                   onClick={() => setShowUploadDialog(true)}
-                  className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-10 px-4"
+                  className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg h-10 px-4"
                 >
                   <Upload className="w-4 h-4 mr-2" />
                   Upload
@@ -776,7 +776,7 @@ const TripDetails = () => {
                             {isExpanded ? (
                               <FolderOpen className="w-6 h-6 text-[#E36414]" />
                             ) : (
-                              <Folder className="w-6 h-6 text-[#0F4C5C]" />
+                              <Folder className="w-6 h-6 text-[#FF6B35]" />
                             )}
                             <div className="text-left">
                               <h3 className="font-semibold text-[#1A202C]">{type}</h3>
@@ -800,14 +800,14 @@ const TripDetails = () => {
                                   <div
                                     key={doc.id}
                                     data-testid={`document-${doc.id}`}
-                                    className="bg-white rounded-lg p-3 border border-gray-200 hover:border-[#0F4C5C]/30 hover:shadow-sm transition-all"
+                                    className="bg-white rounded-lg p-3 border border-gray-200 hover:border-[#FF6B35]/30 hover:shadow-sm transition-all"
                                   >
                                     <div className="flex items-center gap-3">
-                                      <div className="flex-shrink-0 w-10 h-10 bg-[#0F4C5C]/10 rounded flex items-center justify-center">
+                                      <div className="flex-shrink-0 w-10 h-10 bg-[#FF6B35]/10 rounded flex items-center justify-center">
                                         {isImage ? (
-                                          <ImageIcon className="w-5 h-5 text-[#0F4C5C]" />
+                                          <ImageIcon className="w-5 h-5 text-[#FF6B35]" />
                                         ) : (
-                                          <FileText className="w-5 h-5 text-[#0F4C5C]" />
+                                          <FileText className="w-5 h-5 text-[#FF6B35]" />
                                         )}
                                       </div>
                                       <div className="flex-1 min-w-0">
@@ -824,7 +824,7 @@ const TripDetails = () => {
                                           href={`${API.replace('/api', '')}${doc.file_url}`}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="px-3 py-1.5 text-xs font-medium text-[#0F4C5C] hover:bg-[#0F4C5C]/10 rounded transition-colors"
+                                          className="px-3 py-1.5 text-xs font-medium text-[#FF6B35] hover:bg-[#FF6B35]/10 rounded transition-colors"
                                         >
                                           View
                                         </a>
@@ -850,8 +850,8 @@ const TripDetails = () => {
                 </div>
               ) : (
                 <div data-testid="empty-documents" className="text-center py-16">
-                  <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-[#0F4C5C]/10 to-[#E36414]/10 rounded-2xl flex items-center justify-center">
-                    <Folder className="w-10 h-10 text-[#0F4C5C]" />
+                  <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-[#FF6B35]/10 to-[#E36414]/10 rounded-2xl flex items-center justify-center">
+                    <Folder className="w-10 h-10 text-[#FF6B35]" />
                   </div>
                   <h3 className="text-lg font-semibold text-[#1A202C] mb-2">No documents yet</h3>
                   <p className="text-sm text-[#718096] mb-6 max-w-sm mx-auto">
@@ -859,7 +859,7 @@ const TripDetails = () => {
                   </p>
                   <Button
                     onClick={() => setShowUploadDialog(true)}
-                    className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg"
+                    className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg"
                   >
                     <Upload className="w-4 h-4 mr-2" />
                     Upload Document
@@ -876,7 +876,7 @@ const TripDetails = () => {
         <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              <Upload className="w-6 h-6 text-[#0F4C5C]" />
+              <Upload className="w-6 h-6 text-[#FF6B35]" />
               Upload Document
             </DialogTitle>
           </DialogHeader>
@@ -888,7 +888,7 @@ const TripDetails = () => {
                 id="document-type"
                 value={documentData.type}
                 onChange={(e) => setDocumentData({ ...documentData, type: e.target.value })}
-                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none"
+                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 focus:border-[#FF6B35] focus:ring-2 focus:ring-[#FF6B35]/20 outline-none"
               >
                 <option value="Boarding Pass">Boarding Pass</option>
                 <option value="Hotel Voucher">Hotel Voucher</option>
@@ -906,7 +906,7 @@ const TripDetails = () => {
                 value={documentData.name}
                 onChange={(e) => setDocumentData({ ...documentData, name: e.target.value })}
                 placeholder="e.g., Singapore Airlines Boarding Pass"
-                className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
               />
             </div>
             <div>
@@ -917,7 +917,7 @@ const TripDetails = () => {
                 type="file"
                 accept="image/*,.pdf"
                 onChange={(e) => setDocumentFile(e.target.files[0])}
-                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 py-2 focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none file:mr-4 file:py-1 file:px-4 file:rounded file:border-0 file:text-sm file:font-medium file:bg-[#0F4C5C]/10 file:text-[#0F4C5C] hover:file:bg-[#0F4C5C]/20"
+                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 py-2 focus:border-[#FF6B35] focus:ring-2 focus:ring-[#FF6B35]/20 outline-none file:mr-4 file:py-1 file:px-4 file:rounded file:border-0 file:text-sm file:font-medium file:bg-[#FF6B35]/10 file:text-[#FF6B35] hover:file:bg-[#FF6B35]/20"
               />
               <p className="text-xs text-[#718096] mt-2">Supported formats: Images (JPG, PNG) and PDF</p>
             </div>
@@ -925,7 +925,7 @@ const TripDetails = () => {
               data-testid="submit-document-btn"
               type="submit" 
               disabled={!documentFile || uploadingDocument}
-              className="w-full bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white h-11 rounded-lg disabled:opacity-50"
+              className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white h-11 rounded-lg disabled:opacity-50"
             >
               {uploadingDocument ? (
                 <>
@@ -948,7 +948,7 @@ const TripDetails = () => {
         <DialogContent className="sm:max-w-[450px] bg-white rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              <User className="w-6 h-6 text-[#0F4C5C]" />
+              <User className="w-6 h-6 text-[#FF6B35]" />
               Assign Owner
             </DialogTitle>
           </DialogHeader>
@@ -965,13 +965,13 @@ const TripDetails = () => {
                     onChange={(e) => setOwnerInput(e.target.value)}
                     placeholder="e.g., John or john@email.com"
                     required
-                    className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                    className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                   />
                 </div>
                 <Button 
                   data-testid="submit-owner-btn"
                   type="submit" 
-                  className="w-full bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white h-11 rounded-lg"
+                  className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white h-11 rounded-lg"
                 >
                   Assign Owner
                 </Button>
@@ -1009,7 +1009,7 @@ const TripDetails = () => {
                   onChange={(e) => setExpenseData({ ...expenseData, amount: e.target.value })}
                   placeholder="e.g., 5000"
                   required
-                  className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                  className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                 />
               </div>
               <div>
@@ -1021,7 +1021,7 @@ const TripDetails = () => {
                   value={expenseData.date}
                   onChange={(e) => setExpenseData({ ...expenseData, date: e.target.value })}
                   required
-                  className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                  className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                 />
               </div>
             </div>
@@ -1032,7 +1032,7 @@ const TripDetails = () => {
                 id="expense-category"
                 value={expenseData.category}
                 onChange={(e) => setExpenseData({ ...expenseData, category: e.target.value })}
-                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none"
+                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 focus:border-[#FF6B35] focus:ring-2 focus:ring-[#FF6B35]/20 outline-none"
               >
                 <option value="Food & Dining">Food & Dining</option>
                 <option value="Flights">Flights</option>
@@ -1055,7 +1055,7 @@ const TripDetails = () => {
                 onChange={(e) => setExpenseData({ ...expenseData, description: e.target.value })}
                 placeholder="e.g., Flight tickets to Singapore"
                 required
-                className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
               />
             </div>
             <Button 
@@ -1074,7 +1074,7 @@ const TripDetails = () => {
         <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              <Share2 className="w-6 h-6 text-[#0F4C5C]" />
+              <Share2 className="w-6 h-6 text-[#FF6B35]" />
               Share Trip
             </DialogTitle>
           </DialogHeader>
@@ -1086,12 +1086,12 @@ const TripDetails = () => {
                 value={shareEmail}
                 onChange={(e) => setShareEmail(e.target.value)}
                 placeholder="Enter email address"
-                className="flex-1 h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                className="flex-1 h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
               />
               <Button 
                 data-testid="add-collaborator-btn"
                 type="submit" 
-                className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white h-11 px-6 rounded-lg"
+                className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white h-11 px-6 rounded-lg"
               >
                 Add
               </Button>
@@ -1141,7 +1141,7 @@ const TripDetails = () => {
           </DialogHeader>
           {loadingVisa ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-8 h-8 text-[#0F4C5C] animate-spin" />
+              <Loader2 className="w-8 h-8 text-[#FF6B35] animate-spin" />
             </div>
           ) : visaInfo ? (
             <div data-testid="visa-info-content" className="visa-info-card bg-[#F0F9FF] border border-[#B9E6FE] rounded-xl p-6 mt-4">

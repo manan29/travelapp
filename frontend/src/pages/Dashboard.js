@@ -113,7 +113,7 @@ const Dashboard = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-gradient-to-br from-[#0F4C5C] to-[#1A5F7A] rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-[#FF6B35] to-[#1A5F7A] rounded-xl flex items-center justify-center">
                 <Plane className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -123,7 +123,7 @@ const Dashboard = () => {
             </div>
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
               <DialogTrigger asChild>
-                <Button data-testid="create-trip-btn" className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg shadow-sm h-11 px-6">
+                <Button data-testid="create-trip-btn" className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg shadow-sm h-11 px-6">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Trip
                 </Button>
@@ -142,7 +142,7 @@ const Dashboard = () => {
                       onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
                       placeholder="e.g., Dubai"
                       required
-                      className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                      className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                     />
                   </div>
                   <div>
@@ -154,7 +154,7 @@ const Dashboard = () => {
                       onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                       placeholder="e.g., UAE"
                       required
-                      className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                      className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -167,7 +167,7 @@ const Dashboard = () => {
                         value={formData.start_date}
                         onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
                         required
-                        className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                        className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                       />
                     </div>
                     <div>
@@ -179,7 +179,7 @@ const Dashboard = () => {
                         value={formData.end_date}
                         onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
                         required
-                        className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                        className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                       />
                     </div>
                   </div>
@@ -192,7 +192,7 @@ const Dashboard = () => {
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       placeholder="Optional"
-                      className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                      className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                     />
                   </div>
                   <div>
@@ -203,7 +203,7 @@ const Dashboard = () => {
                       value={formData.owner}
                       onChange={(e) => setFormData({ ...formData, owner: e.target.value })}
                       placeholder="Your name or email"
-                      className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                      className="h-11 bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg"
                     />
                   </div>
                   <div>
@@ -214,11 +214,11 @@ const Dashboard = () => {
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                       placeholder="Any additional notes..."
-                      className="bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg resize-none"
+                      className="bg-white border-gray-200 focus:border-[#FF6B35] focus:ring-[#FF6B35]/20 rounded-lg resize-none"
                       rows={3}
                     />
                   </div>
-                  <Button data-testid="submit-create-trip-btn" type="submit" className="w-full bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white h-11 rounded-lg">
+                  <Button data-testid="submit-create-trip-btn" type="submit" className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white h-11 rounded-lg">
                     Create Trip
                   </Button>
                 </form>
@@ -238,12 +238,12 @@ const Dashboard = () => {
           </div>
         ) : trips.length === 0 ? (
           <div data-testid="empty-state" className="flex flex-col items-center justify-center py-20">
-            <div className="w-32 h-32 bg-gradient-to-br from-[#0F4C5C]/10 to-[#E36414]/10 rounded-full flex items-center justify-center mb-6">
-              <Plane className="w-16 h-16 text-[#0F4C5C]" />
+            <div className="w-32 h-32 bg-gradient-to-br from-[#FF6B35]/10 to-[#E36414]/10 rounded-full flex items-center justify-center mb-6">
+              <Plane className="w-16 h-16 text-[#FF6B35]" />
             </div>
             <h2 className="text-2xl font-semibold text-[#1A202C] mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>No trips yet</h2>
             <p className="text-[#718096] mb-6">Start planning your next adventure</p>
-            <Button onClick={() => setDialogOpen(true)} className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-11 px-6">
+            <Button onClick={() => setDialogOpen(true)} className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg h-11 px-6">
               <Plus className="w-4 h-4 mr-2" />
               Create Your First Trip
             </Button>
@@ -299,11 +299,11 @@ const Dashboard = () => {
                         <div className="pt-4 border-t border-gray-100">
                           <div className="flex items-center justify-between text-sm">
                             <span className="text-[#718096]">Tasks Progress</span>
-                            <span className="font-medium text-[#0F4C5C]">{completedTodos}/{totalTodos}</span>
+                            <span className="font-medium text-[#FF6B35]">{completedTodos}/{totalTodos}</span>
                           </div>
                           <div className="mt-2 h-2 bg-gray-100 rounded-full overflow-hidden">
                             <div 
-                              className="h-full bg-[#0F4C5C] rounded-full transition-all duration-300"
+                              className="h-full bg-[#FF6B35] rounded-full transition-all duration-300"
                               style={{ width: `${totalTodos > 0 ? (completedTodos / totalTodos) * 100 : 0}%` }}
                             />
                           </div>

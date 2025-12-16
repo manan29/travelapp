@@ -26,7 +26,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: #0F4C5C;
+  background: #FF6B35;
   border-radius: 2px 2px 0 0;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .action-template-item:hover {
-  border-color: #0F4C5C;
+  border-color: #FF6B35;
   background: #F0F9FF;
 }
 
