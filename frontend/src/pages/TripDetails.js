@@ -404,6 +404,14 @@ const TripDetails = () => {
               <Receipt className="w-4 h-4 mr-2" />
               Expenses
             </TabsTrigger>
+            <TabsTrigger 
+              data-testid="tab-documents"
+              value="documents" 
+              className="flex-1 data-[state=active]:bg-[#0F4C5C] data-[state=active]:text-white rounded-lg"
+            >
+              <FileText className="w-4 h-4 mr-2" />
+              Documents
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="expenses" className="space-y-6">
