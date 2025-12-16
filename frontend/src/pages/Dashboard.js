@@ -268,15 +268,26 @@ const Dashboard = () => {
                     className="trip-card bg-white border border-gray-100 rounded-2xl overflow-hidden cursor-pointer group"
                     style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)' }}
                   >
-                    <div className="h-32 bg-gradient-to-br from-[#0F4C5C] to-[#1A5F7A] relative overflow-hidden">
-                      <div className="absolute inset-0 opacity-10">
-                        <div className="absolute top-4 right-4 w-20 h-20 border-2 border-white rounded-full" />
-                        <div className="absolute bottom-4 left-4 w-16 h-16 border-2 border-white rounded-full" />
-                      </div>
+                    <div 
+                      className="h-48 relative overflow-hidden"
+                      style={{
+                        backgroundImage: trip.destination_image_url 
+                          ? `linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url(${trip.destination_image_url})`
+                          : 'linear-gradient(135deg, #FF6B35 0%, #F7931E 100%)',
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center'
+                      }}
+                    >
                       <div className="absolute top-4 right-4">
-                        <span className={`text-xs font-medium px-3 py-1 rounded-full ${getStatusColor(status)}`}>
+                        <span className={`text-xs font-medium px-3 py-1 rounded-full backdrop-blur-sm ${getStatusColor(status)} border border-white/20`}>
                           {status.charAt(0).toUpperCase() + status.slice(1)}
                         </span>
+                      </div>
+                      <div className="absolute bottom-4 left-4 text-white">
+                        <h3 className="text-2xl font-bold drop-shadow-lg" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                          {trip.destination}
+                        </h3>
+                        <p className="text-sm opacity-90 drop-shadow">{trip.country}</p>
                       </div>
                     </div>
                     <div className="p-6">
