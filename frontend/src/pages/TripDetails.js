@@ -157,17 +157,26 @@ const TripDetails = () => {
 
   const handleAddExpense = async (e) => {
     e.preventDefault();
-    if (!selectedTodo || !expenseData.amount || !expenseData.description) return;
+    if (!expenseData.amount || !expenseData.description) return;
     try {
       const response = await axios.post(
-        `${API}/trips/${tripId}/todos/${selectedTodo.id}/expenses`,
+        `${API}/trips/${tripId}/expenses`,
         {
           amount: parseFloat(expenseData.amount),
-          description: expenseData.description
+          description: expenseData.description,
+          category: expenseData.category,
+          date: expenseData.date,
+          phase: activePhase
         }
       );
       setTrip(response.data);
-      setExpenseData({ amount: '', description: '' });
+      setExpenseData({ 
+        amount: '', 
+        description: '', 
+        category: 'Food',
+        date: new Date().toISOString().split('T')[0],
+        phase: activePhase
+      });
       setShowExpenseDialog(false);
       toast.success('Expense added');
     } catch (error) {
@@ -175,10 +184,10 @@ const TripDetails = () => {
     }
   };
 
-  const handleDeleteExpense = async (todoId, expenseId) => {
+  const handleDeleteExpense = async (expenseId) => {
     try {
       const response = await axios.delete(
-        `${API}/trips/${tripId}/todos/${todoId}/expenses/${expenseId}`
+        `${API}/trips/${tripId}/expenses/${expenseId}`
       );
       setTrip(response.data);
       toast.success('Expense deleted');
@@ -187,14 +196,18 @@ const TripDetails = () => {
     }
   };
 
+  const getExpensesByPhase = (phase) => {
+    if (!trip) return [];
+    return trip.expenses?.filter(exp => exp.phase === phase) || [];
+  };
+
   const getTotalExpenses = (phase) => {
+    return getExpensesByPhase(phase).reduce((sum, exp) => sum + exp.amount, 0);
+  };
+
+  const getTotalTripExpenses = () => {
     if (!trip) return 0;
-    return getTodosByPhase(phase)
-      .filter(todo => todo.completed)
-      .reduce((total, todo) => {
-        const todoExpenses = todo.expenses?.reduce((sum, exp) => sum + exp.amount, 0) || 0;
-        return total + todoExpenses;
-      }, 0);
+    return trip.expenses?.reduce((sum, exp) => sum + exp.amount, 0) || 0;
   };
 
   const getPhaseLabel = (phase) => {
