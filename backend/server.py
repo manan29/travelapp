@@ -26,12 +26,21 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 # Models
+class Expense(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    amount: float
+    description: str
+    date: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
 class TodoItem(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     text: str
     completed: bool = False
     phase: Literal["pre", "during", "after"]
+    owner: Optional[str] = None
+    completion_date: Optional[str] = None
+    expenses: List[Expense] = []
 
 class TripCreate(BaseModel):
     destination: str
