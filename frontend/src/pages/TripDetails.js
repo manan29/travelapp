@@ -327,16 +327,9 @@ const TripDetails = () => {
               {/* Todo List */}
               <div className="bg-white rounded-2xl p-6 border border-gray-100" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
                 <div className="flex items-center justify-between mb-6">
-                  <div>
-                    <h2 className="text-xl font-semibold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                      {getPhaseLabel(phase)} Tasks
-                    </h2>
-                    {getTotalExpenses(phase) > 0 && (
-                      <p className="text-sm text-[#718096] mt-1">
-                        Total spent on completed tasks: <span className="font-semibold text-[#E36414]">₹{getTotalExpenses(phase).toLocaleString('en-IN')}</span>
-                      </p>
-                    )}
-                  </div>
+                  <h2 className="text-xl font-semibold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                    {getPhaseLabel(phase)} Tasks
+                  </h2>
                   <Button
                     data-testid="add-tasks-btn"
                     onClick={() => setShowTemplates(true)}
