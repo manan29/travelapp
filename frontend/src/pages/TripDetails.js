@@ -101,6 +101,31 @@ const TripDetails = () => {
     }
   };
 
+  const handleShareTrip = async (e) => {
+    e.preventDefault();
+    if (!shareEmail) return;
+    try {
+      const response = await axios.post(`${API}/trips/${tripId}/share`, {
+        email: shareEmail
+      });
+      setTrip(response.data);
+      setShareEmail('');
+      toast.success('Trip shared successfully!');
+    } catch (error) {
+      toast.error('Failed to share trip');
+    }
+  };
+
+  const handleRemoveShare = async (email) => {
+    try {
+      const response = await axios.delete(`${API}/trips/${tripId}/share/${encodeURIComponent(email)}`);
+      setTrip(response.data);
+      toast.success('Access removed');
+    } catch (error) {
+      toast.error('Failed to remove access');
+    }
+  };
+
   const getPhaseLabel = (phase) => {
     switch (phase) {
       case 'pre': return 'Pre-Travel';
