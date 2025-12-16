@@ -373,27 +373,28 @@ const TripDetails = () => {
               <Button
                 data-testid="documents-panel-btn"
                 onClick={() => setShowDocumentPanel(true)}
-                className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg h-11 px-6"
+                className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-lg h-9 sm:h-11 px-3 sm:px-6 text-sm"
               >
-                <Folder className="w-4 h-4 mr-2" />
-                Documents ({trip?.documents?.length || 0})
+                <Folder className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Documents ({trip?.documents?.length || 0})</span>
+                <span className="sm:hidden ml-1">({trip?.documents?.length || 0})</span>
               </Button>
               <Button
                 data-testid="share-trip-btn"
                 onClick={() => setShowShareDialog(true)}
                 variant="outline"
-                className="border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35]/5 rounded-lg h-11 px-6"
+                className="border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35]/5 rounded-lg h-9 sm:h-11 px-3 sm:px-6 text-sm"
               >
-                <Share2 className="w-4 h-4 mr-2" />
-                Share
+                <Share2 className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Share</span>
               </Button>
               <Button
                 data-testid="check-visa-btn"
                 onClick={fetchVisaRequirements}
-                className="bg-[#E36414] hover:bg-[#E36414]/90 text-white rounded-lg h-11 px-6"
+                className="bg-[#E36414] hover:bg-[#E36414]/90 text-white rounded-lg h-9 sm:h-11 px-3 sm:px-6 text-sm whitespace-nowrap"
               >
-                <Sparkles className="w-4 h-4 mr-2" />
-                Check Visa
+                <Sparkles className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Check Visa</span>
               </Button>
             </div>
           </div>
