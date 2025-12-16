@@ -348,28 +348,28 @@ const TripDetails = () => {
     <div className="min-h-screen bg-[#F8F9FA]">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+          <div className="flex items-center justify-between flex-wrap gap-3">
+            <div className="flex items-center gap-2 sm:gap-4">
               <Button
                 data-testid="back-to-dashboard-btn"
                 onClick={() => navigate('/')}
                 variant="ghost"
-                className="hover:bg-gray-100 text-gray-700 rounded-lg"
+                className="hover:bg-gray-100 text-gray-700 rounded-lg h-9 w-9 p-0"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </Button>
               <div>
-                <h1 className="text-3xl font-bold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
+                <h1 className="text-xl sm:text-3xl font-bold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
                   {trip.destination}
                 </h1>
-                <p className="text-sm text-[#718096]">
+                <p className="text-xs sm:text-sm text-[#718096]">
                   {trip.country}
-                  {trip.owner && <span className="ml-2">• Owner: {trip.owner}</span>}
+                  {trip.owner && <span className="ml-2 hidden sm:inline">• Owner: {trip.owner}</span>}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
               <Button
                 data-testid="documents-panel-btn"
                 onClick={() => setShowDocumentPanel(true)}
