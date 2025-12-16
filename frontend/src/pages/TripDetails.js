@@ -645,6 +645,12 @@ const TripDetails = () => {
               Add Expense
             </DialogTitle>
           </DialogHeader>
+          {selectedTodo && (
+            <div className="bg-[#F0F9FF] border border-[#B9E6FE] rounded-lg p-3 mt-4">
+              <p className="text-xs text-[#0C4A6E] font-medium mb-1">Adding expense to:</p>
+              <p className="text-sm text-[#0C4A6E]">{selectedTodo.text}</p>
+            </div>
+          )}
           <form onSubmit={handleAddExpense} className="space-y-4 mt-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -683,15 +689,15 @@ const TripDetails = () => {
                 onChange={(e) => setExpenseData({ ...expenseData, category: e.target.value })}
                 className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none"
               >
+                <option value="Food & Dining">Food & Dining</option>
                 <option value="Flights">Flights</option>
                 <option value="Accommodation">Accommodation</option>
-                <option value="Food">Food & Dining</option>
-                <option value="Transport">Local Transport</option>
-                <option value="Activities">Activities & Tours</option>
+                <option value="Local Transport">Local Transport</option>
+                <option value="Activities & Tours">Activities & Tours</option>
                 <option value="Shopping">Shopping</option>
-                <option value="Visa">Visa & Documents</option>
+                <option value="Visa & Documents">Visa & Documents</option>
                 <option value="Insurance">Insurance</option>
-                <option value="Currency">Currency Exchange</option>
+                <option value="Currency Exchange">Currency Exchange</option>
                 <option value="Other">Other</option>
               </select>
             </div>
