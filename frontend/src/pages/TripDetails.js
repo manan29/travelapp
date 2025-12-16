@@ -26,7 +26,13 @@ const TripDetails = () => {
   const [shareEmail, setShareEmail] = useState('');
   const [showExpenseDialog, setShowExpenseDialog] = useState(false);
   const [selectedTodo, setSelectedTodo] = useState(null);
-  const [expenseData, setExpenseData] = useState({ amount: '', description: '' });
+  const [expenseData, setExpenseData] = useState({ 
+    amount: '', 
+    description: '', 
+    category: 'Food',
+    date: new Date().toISOString().split('T')[0],
+    phase: 'pre'
+  });
   const [showOwnerDialog, setShowOwnerDialog] = useState(false);
   const [ownerInput, setOwnerInput] = useState('');
 
