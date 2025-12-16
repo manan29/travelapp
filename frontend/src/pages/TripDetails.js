@@ -462,90 +462,128 @@ const TripDetails = () => {
             {/* Content Area */}
             <div className="flex-1 min-w-0">
 
-          <TabsContent value="documents" className="space-y-6">
+          <TabsContent value="documents" className="space-y-4">
             <div className="bg-white rounded-2xl p-6 border border-gray-100" style={{ boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h2 className="text-2xl font-semibold text-[#1A202C]" style={{ fontFamily: 'Outfit, sans-serif' }}>
-                    Travel Documents
+                    Document Manager
                   </h2>
                   <p className="text-sm text-[#718096] mt-1">
-                    Upload and manage all your travel documents in one place
+                    {trip?.documents?.length || 0} document{trip?.documents?.length !== 1 ? 's' : ''} stored
                   </p>
                 </div>
                 <Button
                   data-testid="upload-document-btn"
                   onClick={() => setShowDocumentDialog(true)}
-                  className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-10 px-6"
+                  className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg h-11 px-6"
                 >
                   <Upload className="w-4 h-4 mr-2" />
-                  Upload Document
+                  Upload
                 </Button>
               </div>
 
               {trip?.documents && trip.documents.length > 0 ? (
-                <div data-testid="documents-by-type" className="space-y-6">
-                  {Object.entries(getDocumentsByType()).map(([type, docs]) => (
-                    <div key={type} className="border border-gray-200 rounded-xl p-4">
-                      <h3 className="font-semibold text-lg text-[#1A202C] mb-3">{type}</h3>
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {docs.map((doc) => (
-                          <div
-                            key={doc.id}
-                            data-testid={`document-${doc.id}`}
-                            className="relative group bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-[#0F4C5C]/30 transition-all"
-                          >
-                            <div className="flex items-start gap-3">
-                              <div className="flex-shrink-0 w-12 h-12 bg-[#0F4C5C]/10 rounded-lg flex items-center justify-center">
-                                <FileText className="w-6 h-6 text-[#0F4C5C]" />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="font-medium text-[#1A202C] truncate mb-1">{doc.name}</p>
-                                <p className="text-xs text-[#718096]">
-                                  {new Date(doc.uploaded_at).toLocaleDateString('en-IN', { 
-                                    day: 'numeric', 
-                                    month: 'short',
-                                    year: 'numeric'
-                                  })}
-                                </p>
-                                <div className="flex items-center gap-2 mt-2">
-                                  <a
-                                    href={`${API.replace('/api', '')}${doc.file_url}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-xs text-[#0F4C5C] hover:underline"
-                                  >
-                                    View
-                                  </a>
-                                  <span className="text-xs text-[#A0AEC0]">•</span>
-                                  <Button
-                                    onClick={() => handleDeleteDocument(doc.id)}
-                                    variant="ghost"
-                                    size="sm"
-                                    className="h-auto p-0 text-xs text-red-500 hover:text-red-700 hover:bg-transparent"
-                                  >
-                                    Delete
-                                  </Button>
-                                </div>
-                              </div>
+                <div data-testid="documents-by-type" className="space-y-3">
+                  {Object.entries(getDocumentsByType()).map(([type, docs]) => {
+                    const isExpanded = expandedFolders.includes(type);
+                    return (
+                      <div key={type} className="border border-gray-200 rounded-xl overflow-hidden">
+                        {/* Folder Header */}
+                        <button
+                          onClick={() => toggleFolder(type)}
+                          className="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"
+                        >
+                          <div className="flex items-center gap-3">
+                            {isExpanded ? (
+                              <FolderOpen className="w-6 h-6 text-[#E36414]" />
+                            ) : (
+                              <Folder className="w-6 h-6 text-[#0F4C5C]" />
+                            )}
+                            <div className="text-left">
+                              <h3 className="font-semibold text-[#1A202C]">{type}</h3>
+                              <p className="text-xs text-[#718096]">{docs.length} file{docs.length !== 1 ? 's' : ''}</p>
                             </div>
                           </div>
-                        ))}
+                          <div className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`}>
+                            <svg className="w-5 h-5 text-[#718096]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                            </svg>
+                          </div>
+                        </button>
+
+                        {/* Folder Contents */}
+                        {isExpanded && (
+                          <div className="bg-gray-50 border-t border-gray-200 p-4">
+                            <div className="space-y-2">
+                              {docs.map((doc) => {
+                                const isImage = doc.file_name.match(/\.(jpg|jpeg|png|gif|webp)$/i);
+                                return (
+                                  <div
+                                    key={doc.id}
+                                    data-testid={`document-${doc.id}`}
+                                    className="bg-white rounded-lg p-3 border border-gray-200 hover:border-[#0F4C5C]/30 hover:shadow-sm transition-all"
+                                  >
+                                    <div className="flex items-center gap-3">
+                                      <div className="flex-shrink-0 w-10 h-10 bg-[#0F4C5C]/10 rounded flex items-center justify-center">
+                                        {isImage ? (
+                                          <ImageIcon className="w-5 h-5 text-[#0F4C5C]" />
+                                        ) : (
+                                          <FileText className="w-5 h-5 text-[#0F4C5C]" />
+                                        )}
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                        <p className="font-medium text-sm text-[#1A202C] truncate">{doc.name}</p>
+                                        <p className="text-xs text-[#718096]">
+                                          {new Date(doc.uploaded_at).toLocaleDateString('en-IN', { 
+                                            day: 'numeric', 
+                                            month: 'short',
+                                            hour: '2-digit',
+                                            minute: '2-digit'
+                                          })}
+                                        </p>
+                                      </div>
+                                      <div className="flex items-center gap-2">
+                                        <a
+                                          href={`${API.replace('/api', '')}${doc.file_url}`}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="px-3 py-1.5 text-xs font-medium text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded transition-colors"
+                                        >
+                                          View
+                                        </a>
+                                        <Button
+                                          onClick={() => handleDeleteDocument(doc.id)}
+                                          variant="ghost"
+                                          size="sm"
+                                          className="h-8 w-8 p-0 text-red-400 hover:text-red-600 hover:bg-red-50 rounded"
+                                        >
+                                          <Trash2 className="w-4 h-4" />
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
-                <div data-testid="empty-documents" className="text-center py-12">
-                  <FileText className="w-16 h-16 mx-auto text-[#718096] opacity-50 mb-4" />
-                  <p className="text-[#718096] mb-2">No documents uploaded yet</p>
-                  <p className="text-sm text-[#A0AEC0] mb-4">
-                    Upload boarding passes, hotel vouchers, tickets, and more
+                <div data-testid="empty-documents" className="text-center py-16">
+                  <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-[#0F4C5C]/10 to-[#E36414]/10 rounded-2xl flex items-center justify-center">
+                    <Folder className="w-10 h-10 text-[#0F4C5C]" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-[#1A202C] mb-2">No documents yet</h3>
+                  <p className="text-sm text-[#718096] mb-6 max-w-sm mx-auto">
+                    Keep your travel documents organized. Upload boarding passes, hotel vouchers, tickets, and more.
                   </p>
                   <Button
                     onClick={() => setShowDocumentDialog(true)}
-                    variant="outline"
-                    className="border-[#0F4C5C] text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg"
+                    className="bg-[#0F4C5C] hover:bg-[#0F4C5C]/90 text-white rounded-lg"
                   >
                     <Upload className="w-4 h-4 mr-2" />
                     Upload Your First Document
