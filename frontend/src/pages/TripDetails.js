@@ -20,6 +20,8 @@ const TripDetails = () => {
   const [visaInfo, setVisaInfo] = useState(null);
   const [loadingVisa, setLoadingVisa] = useState(false);
   const [showVisaDialog, setShowVisaDialog] = useState(false);
+  const [showShareDialog, setShowShareDialog] = useState(false);
+  const [shareEmail, setShareEmail] = useState('');
 
   useEffect(() => {
     fetchTrip();
