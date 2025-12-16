@@ -156,37 +156,35 @@ const TripDetails = () => {
 
   const handleAddExpense = async (e) => {
     e.preventDefault();
-    if (!expenseData.amount || !expenseData.description) return;
+    if (!selectedTodo || !expenseData.amount || !expenseData.description) return;
     try {
       const response = await axios.post(
-        `${API}/trips/${tripId}/expenses`,
+        `${API}/trips/${tripId}/todos/${selectedTodo.id}/expenses`,
         {
           amount: parseFloat(expenseData.amount),
           description: expenseData.description,
           category: expenseData.category,
-          date: expenseData.date,
-          phase: activePhase
+          date: expenseData.date
         }
       );
       setTrip(response.data);
       setExpenseData({ 
         amount: '', 
         description: '', 
-        category: 'Food',
-        date: new Date().toISOString().split('T')[0],
-        phase: activePhase
+        category: 'Food & Dining',
+        date: new Date().toISOString().split('T')[0]
       });
       setShowExpenseDialog(false);
-      toast.success('Expense added');
+      toast.success('Expense added to task');
     } catch (error) {
       toast.error('Failed to add expense');
     }
   };
 
-  const handleDeleteExpense = async (expenseId) => {
+  const handleDeleteExpense = async (todoId, expenseId) => {
     try {
       const response = await axios.delete(
-        `${API}/trips/${tripId}/expenses/${expenseId}`
+        `${API}/trips/${tripId}/todos/${todoId}/expenses/${expenseId}`
       );
       setTrip(response.data);
       toast.success('Expense deleted');
@@ -195,18 +193,38 @@ const TripDetails = () => {
     }
   };
 
-  const getExpensesByPhase = (phase) => {
+  const getAllExpenses = () => {
     if (!trip) return [];
-    return trip.expenses?.filter(exp => exp.phase === phase) || [];
+    const allExpenses = [];
+    trip.todos.forEach(todo => {
+      if (todo.expenses && todo.expenses.length > 0) {
+        todo.expenses.forEach(expense => {
+          allExpenses.push({
+            ...expense,
+            taskName: todo.text,
+            taskId: todo.id,
+            phase: todo.phase
+          });
+        });
+      }
+    });
+    return allExpenses;
   };
 
-  const getTotalExpenses = (phase) => {
-    return getExpensesByPhase(phase).reduce((sum, exp) => sum + exp.amount, 0);
+  const getExpensesByCategory = () => {
+    const expenses = getAllExpenses();
+    const grouped = {};
+    expenses.forEach(exp => {
+      if (!grouped[exp.category]) {
+        grouped[exp.category] = [];
+      }
+      grouped[exp.category].push(exp);
+    });
+    return grouped;
   };
 
   const getTotalTripExpenses = () => {
-    if (!trip) return 0;
-    return trip.expenses?.reduce((sum, exp) => sum + exp.amount, 0) || 0;
+    return getAllExpenses().reduce((sum, exp) => sum + exp.amount, 0);
   };
 
   const getPhaseLabel = (phase) => {
