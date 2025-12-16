@@ -581,53 +581,83 @@ const TripDetails = () => {
 
       {/* Add Expense Dialog */}
       <Dialog open={showExpenseDialog} onOpenChange={setShowExpenseDialog}>
-        <DialogContent className="sm:max-w-[450px] bg-white rounded-2xl">
+        <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
-              <DollarSign className="w-6 h-6 text-[#E36414]" />
+              <Receipt className="w-6 h-6 text-[#E36414]" />
               Add Expense
             </DialogTitle>
           </DialogHeader>
-          {selectedTodo && (
-            <div className="mt-4">
-              <p className="text-sm text-[#718096] mb-4">Task: {selectedTodo.text}</p>
-              <form onSubmit={handleAddExpense} className="space-y-4">
-                <div>
-                  <Label htmlFor="expense-amount">Amount (₹)</Label>
-                  <Input
-                    data-testid="expense-amount-input"
-                    id="expense-amount"
-                    type="number"
-                    step="0.01"
-                    value={expenseData.amount}
-                    onChange={(e) => setExpenseData({ ...expenseData, amount: e.target.value })}
-                    placeholder="e.g., 5000"
-                    required
-                    className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="expense-description">Description</Label>
-                  <Input
-                    data-testid="expense-description-input"
-                    id="expense-description"
-                    value={expenseData.description}
-                    onChange={(e) => setExpenseData({ ...expenseData, description: e.target.value })}
-                    placeholder="e.g., Forex card charges"
-                    required
-                    className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
-                  />
-                </div>
-                <Button 
-                  data-testid="submit-expense-btn"
-                  type="submit" 
-                  className="w-full bg-[#E36414] hover:bg-[#E36414]/90 text-white h-11 rounded-lg"
-                >
-                  Add Expense
-                </Button>
-              </form>
+          <form onSubmit={handleAddExpense} className="space-y-4 mt-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="expense-amount">Amount (₹)</Label>
+                <Input
+                  data-testid="expense-amount-input"
+                  id="expense-amount"
+                  type="number"
+                  step="0.01"
+                  value={expenseData.amount}
+                  onChange={(e) => setExpenseData({ ...expenseData, amount: e.target.value })}
+                  placeholder="e.g., 5000"
+                  required
+                  className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                />
+              </div>
+              <div>
+                <Label htmlFor="expense-date">Date</Label>
+                <Input
+                  data-testid="expense-date-input"
+                  id="expense-date"
+                  type="date"
+                  value={expenseData.date}
+                  onChange={(e) => setExpenseData({ ...expenseData, date: e.target.value })}
+                  required
+                  className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+                />
+              </div>
             </div>
-          )}
+            <div>
+              <Label htmlFor="expense-category">Category</Label>
+              <select
+                data-testid="expense-category-select"
+                id="expense-category"
+                value={expenseData.category}
+                onChange={(e) => setExpenseData({ ...expenseData, category: e.target.value })}
+                className="w-full h-11 bg-white border border-gray-200 rounded-lg px-3 focus:border-[#0F4C5C] focus:ring-2 focus:ring-[#0F4C5C]/20 outline-none"
+              >
+                <option value="Flights">Flights</option>
+                <option value="Accommodation">Accommodation</option>
+                <option value="Food">Food & Dining</option>
+                <option value="Transport">Local Transport</option>
+                <option value="Activities">Activities & Tours</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Visa">Visa & Documents</option>
+                <option value="Insurance">Insurance</option>
+                <option value="Currency">Currency Exchange</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <Label htmlFor="expense-description">Description</Label>
+              <Input
+                data-testid="expense-description-input"
+                id="expense-description"
+                value={expenseData.description}
+                onChange={(e) => setExpenseData({ ...expenseData, description: e.target.value })}
+                placeholder="e.g., Flight tickets to Singapore"
+                required
+                className="h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg"
+              />
+            </div>
+            <Button 
+              data-testid="submit-expense-btn"
+              type="submit" 
+              className="w-full bg-[#E36414] hover:bg-[#E36414]/90 text-white h-11 rounded-lg"
+            >
+              Add Expense
+            </Button>
+          </form>
         </DialogContent>
       </Dialog>
 
