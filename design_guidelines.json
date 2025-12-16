@@ -1,0 +1,162 @@
+{
+  "design_system": {
+    "name": "Nomad Flow",
+    "description": "A minimal, trust-focused travel management app for Indian globetrotters. Establishes clarity through generous whitespace and structured data presentation.",
+    "theme": {
+      "mode": "light",
+      "strategy": "Soft Utility",
+      "emotional_archetype": "Organic & Earthy"
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Deep Teal",
+          "hex": "#0F4C5C",
+          "usage": "Primary buttons, active states, key branding elements"
+        },
+        "secondary": {
+          "name": "Terracotta",
+          "hex": "#E36414",
+          "usage": "Call to actions, alerts, highlights (warmth)"
+        },
+        "background": {
+          "name": "Cloud White",
+          "hex": "#F8F9FA",
+          "usage": "Main app background"
+        },
+        "surface": {
+          "name": "Pure White",
+          "hex": "#FFFFFF",
+          "usage": "Cards, modals, sidebars"
+        },
+        "text": {
+          "primary": "#1A202C",
+          "secondary": "#718096",
+          "muted": "#A0AEC0"
+        },
+        "border": {
+          "default": "#E2E8F0",
+          "active": "#CBD5E0"
+        }
+      },
+      "gradients": {
+        "hero": "linear-gradient(135deg, #0F4C5C 0%, #1A5F7A 100%)",
+        "subtle": "linear-gradient(180deg, rgba(255,255,255,0) 0%, #F8F9FA 100%)"
+      }
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Outfit, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "caption": "text-sm text-muted-foreground"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "section_gap": "gap-8 md:gap-12",
+      "item_gap": "gap-4",
+      "radius": {
+        "default": "rounded-xl",
+        "card": "rounded-2xl",
+        "button": "rounded-lg"
+      }
+    },
+    "shadows": {
+      "card": "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)",
+      "hover": "0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025)",
+      "float": "0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02)"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0F4C5C] text-white hover:bg-[#0F4C5C]/90 shadow-sm transition-all duration-200 active:scale-95",
+      "secondary": "bg-white text-[#0F4C5C] border border-[#E2E8F0] hover:bg-gray-50 shadow-sm transition-all duration-200",
+      "ghost": "hover:bg-gray-100 text-gray-700 transition-colors"
+    },
+    "cards": {
+      "trip_card": "bg-white border border-gray-100 rounded-2xl shadow-card hover:shadow-hover transition-all duration-300 group overflow-hidden",
+      "action_item": "bg-white border border-gray-100 rounded-xl p-4 flex items-center gap-4 hover:border-[#0F4C5C]/30 transition-colors cursor-pointer",
+      "visa_info": "bg-[#F0F9FF] border border-[#B9E6FE] rounded-xl p-6 text-[#0C4A6E]"
+    },
+    "inputs": {
+      "default": "h-11 bg-white border-gray-200 focus:border-[#0F4C5C] focus:ring-[#0F4C5C]/20 rounded-lg transition-all"
+    },
+    "layout": {
+      "dashboard_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+      "page_container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+    }
+  },
+  "visual_assets": {
+    "images": [
+      {
+        "category": "hero_travel",
+        "url": "https://images.unsplash.com/photo-1741795850743-798cdf152542?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHx0cmF2ZWxlciUyMGFpcnBvcnQlMjBwYXNzcG9ydCUyMHRpY2tldHMlMjBwYWNraW5nJTIwc3VpdGNhc2UlMjBwbGFuZSUyMHdpbmRvd3xlbnwwfHx8fDE3NjU5MTM2MTl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Suitcase and passport, evoking travel anticipation. Use for 'Create Trip' or Empty State."
+      },
+      {
+        "category": "passport_detail",
+        "url": "https://images.unsplash.com/photo-1641736494066-bd18237ede26?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHx0cmF2ZWxlciUyMGFpcnBvcnQlMjBwYXNzcG9ydCUyMHRpY2tldHMlMjBwYWNraW5nJTIwc3VpdGNhc2UlMjBwbGFuZSUyMHdpbmRvd3xlbnwwfHx8fDE3NjU5MTM2MTl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Red passport in hand. Use for Visa Requirements section."
+      },
+      {
+        "category": "boarding_pass",
+        "url": "https://images.unsplash.com/photo-1747115084263-afbe6739b7ba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHw0fHx0cmF2ZWxlciUyMGFpcnBvcnQlMjBwYXNzcG9ydCUyMHRpY2tldHMlMjBwYWNraW5nJTIwc3VpdGNhc2UlMjBwbGFuZSUyMHdpbmRvd3xlbnwwfHx8fDE3NjU5MTM2MTl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Passports and boarding passes. Use for 'Documents' or 'Tickets' section."
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "preferred_set": ["Plane", "MapPin", "Calendar", "CreditCard", "CheckSquare", "Luggage", "Passport", "Wallet", "Sun", "Moon"]
+    }
+  },
+  "layout_strategies": {
+    "dashboard": {
+      "type": "bento_grid",
+      "rules": [
+        "Hero section (Upcoming Trip) spans 2 columns on large screens.",
+        "Quick Actions (Add Trip, Check Visa) are square tiles.",
+        "Recent Activity is a vertical list."
+      ]
+    },
+    "trip_details": {
+      "type": "tabbed_view",
+      "tabs": ["Pre-travel", "During travel", "After travel"],
+      "rules": [
+        "Tabs must be sticky on scroll.",
+        "Content area should have a max-width for readability (prose-lg)."
+      ]
+    }
+  },
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds; use them only for subtle accents or text clips.",
+    "Ensure all text has a contrast ratio of at least 4.5:1 against its background.",
+    "Use 'Outfit' font for all headings (h1-h3) and 'Inter' for body text.",
+    "Interactive elements must have a visible focus state (ring-2 ring-offset-2).",
+    "All images must have alt text.",
+    "Use 'sonner' for all toast notifications.",
+    "Do not use default HTML inputs; use Shadcn UI components customized with the 'Nomad' theme.",
+    "For the 'Visa Requirements' AI section, use a distinct visual container (e.g., a light blue/teal background) to signify it's AI-generated content."
+  ],
+  "instructions_to_main_agent": {
+    "setup": [
+      "Install 'lucide-react' for icons.",
+      "Configure Tailwind theme to match the 'Nomad' color palette.",
+      "Set up the font imports in index.css (Outfit and Inter)."
+    ],
+    "implementation_order": [
+      "1. Setup Global Styles & Fonts",
+      "2. Build Layout Shell (Sidebar/Nav + Main Content Area)",
+      "3. Implement Dashboard (Trip Cards + Quick Actions)",
+      "4. Build Trip Details Page (Tabs + To-Do Lists)",
+      "5. Integrate AI Visa Widget"
+    ]
+  }
+}
