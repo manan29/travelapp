@@ -142,6 +142,48 @@ const TripDetails = () => {
     }
   };
 
+  const handleAddExpense = async (e) => {
+    e.preventDefault();
+    if (!selectedTodo || !expenseData.amount || !expenseData.description) return;
+    try {
+      const response = await axios.post(
+        `${API}/trips/${tripId}/todos/${selectedTodo.id}/expenses`,
+        {
+          amount: parseFloat(expenseData.amount),
+          description: expenseData.description
+        }
+      );
+      setTrip(response.data);
+      setExpenseData({ amount: '', description: '' });
+      setShowExpenseDialog(false);
+      toast.success('Expense added');
+    } catch (error) {
+      toast.error('Failed to add expense');
+    }
+  };
+
+  const handleDeleteExpense = async (todoId, expenseId) => {
+    try {
+      const response = await axios.delete(
+        `${API}/trips/${tripId}/todos/${todoId}/expenses/${expenseId}`
+      );
+      setTrip(response.data);
+      toast.success('Expense deleted');
+    } catch (error) {
+      toast.error('Failed to delete expense');
+    }
+  };
+
+  const getTotalExpenses = (phase) => {
+    if (!trip) return 0;
+    return getTodosByPhase(phase)
+      .filter(todo => todo.completed)
+      .reduce((total, todo) => {
+        const todoExpenses = todo.expenses?.reduce((sum, exp) => sum + exp.amount, 0) || 0;
+        return total + todoExpenses;
+      }, 0);
+  };
+
   const getPhaseLabel = (phase) => {
     switch (phase) {
       case 'pre': return 'Pre-Travel';
