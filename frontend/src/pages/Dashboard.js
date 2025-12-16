@@ -24,6 +24,10 @@ const Dashboard = () => {
     notes: '',
     owner: ''
   });
+  const [showImageDialog, setShowImageDialog] = useState(false);
+  const [selectedTrip, setSelectedTrip] = useState(null);
+  const [imageUrl, setImageUrl] = useState('');
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => {
     fetchTrips();
