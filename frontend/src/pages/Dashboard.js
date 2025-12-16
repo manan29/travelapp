@@ -43,9 +43,31 @@ const Dashboard = () => {
   const handleCreateTrip = async (e) => {
     e.preventDefault();
     try {
+      // Fetch destination image
+      let destinationImageUrl = null;
+      try {
+        const imageResponse = await axios.get(`https://api.unsplash.com/search/photos`, {
+          params: {
+            query: `${formData.destination} landmark iconic`,
+            per_page: 1,
+            orientation: 'landscape'
+          },
+          headers: {
+            'Authorization': 'Client-ID VZe803cC7ômOrFyFoKVJxM_ynW8XW3QQATn8jTPgTms'
+          }
+        });
+        
+        if (imageResponse.data.results && imageResponse.data.results.length > 0) {
+          destinationImageUrl = imageResponse.data.results[0].urls.regular;
+        }
+      } catch (imgError) {
+        console.log('Could not fetch destination image:', imgError);
+      }
+
       const tripData = {
         ...formData,
-        budget: formData.budget ? parseFloat(formData.budget) : null
+        budget: formData.budget ? parseFloat(formData.budget) : null,
+        destination_image_url: destinationImageUrl
       };
       await axios.post(`${API}/trips`, tripData);
       toast.success('Trip created successfully!');
