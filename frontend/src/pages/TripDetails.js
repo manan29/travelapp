@@ -460,65 +460,114 @@ const TripDetails = () => {
                   </div>
                 ) : (
                   <div data-testid="todos-list" className="space-y-3">
-                    {getTodosByPhase(phase).map((todo) => (
-                      <div
-                        key={todo.id}
-                        data-testid={`todo-item-${todo.id}`}
-                        className={`todo-item rounded-xl border border-gray-100 hover:border-gray-200 transition-colors ${todo.completed ? 'completed bg-gray-50' : 'bg-white'}`}
-                      >
-                        <div className="flex items-start gap-4 p-4">
-                          <Checkbox
-                            data-testid={`todo-checkbox-${todo.id}`}
-                            checked={todo.completed}
-                            onCheckedChange={() => handleToggleTodo(todo.id, todo.completed)}
-                            className="border-[#0F4C5C] data-[state=checked]:bg-[#0F4C5C] mt-1"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <p className={`${todo.completed ? 'line-through text-[#A0AEC0]' : 'text-[#1A202C]'} mb-2`}>
-                              {todo.text}
-                            </p>
-                            <div className="flex flex-wrap items-center gap-3 text-xs text-[#718096]">
-                              {todo.owner && (
-                                <span className="flex items-center gap-1">
-                                  <User className="w-3 h-3" />
-                                  {todo.owner}
-                                </span>
-                              )}
-                              {todo.completion_date && (
-                                <span>
-                                  Completed: {new Date(todo.completion_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                                </span>
+                    {getTodosByPhase(phase).map((todo) => {
+                      const todoExpenses = todo.expenses || [];
+                      const totalExpense = todoExpenses.reduce((sum, exp) => sum + exp.amount, 0);
+                      return (
+                        <div
+                          key={todo.id}
+                          data-testid={`todo-item-${todo.id}`}
+                          className={`todo-item rounded-xl border border-gray-100 hover:border-gray-200 transition-colors ${todo.completed ? 'completed bg-gray-50' : 'bg-white'}`}
+                        >
+                          <div className="flex items-start gap-4 p-4">
+                            <Checkbox
+                              data-testid={`todo-checkbox-${todo.id}`}
+                              checked={todo.completed}
+                              onCheckedChange={() => handleToggleTodo(todo.id, todo.completed)}
+                              className="border-[#0F4C5C] data-[state=checked]:bg-[#0F4C5C] mt-1"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <p className={`${todo.completed ? 'line-through text-[#A0AEC0]' : 'text-[#1A202C]'} mb-2`}>
+                                {todo.text}
+                              </p>
+                              <div className="flex flex-wrap items-center gap-3 text-xs text-[#718096]">
+                                {todo.owner && (
+                                  <span className="flex items-center gap-1">
+                                    <User className="w-3 h-3" />
+                                    {todo.owner}
+                                  </span>
+                                )}
+                                {todo.completion_date && (
+                                  <span>
+                                    Completed: {new Date(todo.completion_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                                  </span>
+                                )}
+                                {totalExpense > 0 && (
+                                  <span className="flex items-center gap-1 font-medium text-[#E36414]">
+                                    <Receipt className="w-3 h-3" />
+                                    ₹{totalExpense.toLocaleString('en-IN')}
+                                  </span>
+                                )}
+                              </div>
+                              {todoExpenses.length > 0 && (
+                                <div className="mt-2 pt-2 border-t border-gray-100">
+                                  <div className="space-y-1">
+                                    {todoExpenses.map((expense) => (
+                                      <div key={expense.id} className="flex items-center justify-between text-xs bg-white rounded px-2 py-1.5 border border-gray-100">
+                                        <div className="flex items-center gap-2 flex-1 min-w-0">
+                                          <span className="text-[#718096] truncate">{expense.description}</span>
+                                          <span className="text-[#A0AEC0]">•</span>
+                                          <span className="text-[#718096] flex-shrink-0">{expense.category}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+                                          <span className="font-medium text-[#1A202C]">₹{expense.amount.toLocaleString('en-IN')}</span>
+                                          <Button
+                                            onClick={() => handleDeleteExpense(todo.id, expense.id)}
+                                            variant="ghost"
+                                            size="sm"
+                                            className="h-5 w-5 p-0 text-red-400 hover:text-red-600 hover:bg-red-50"
+                                          >
+                                            <X className="w-3 h-3" />
+                                          </Button>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
                               )}
                             </div>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Button
-                              data-testid={`assign-owner-${todo.id}`}
-                              onClick={() => {
-                                setSelectedTodo(todo);
-                                setOwnerInput(todo.owner || '');
-                                setShowOwnerDialog(true);
-                              }}
-                              variant="ghost"
-                              size="sm"
-                              className="text-[#718096] hover:text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg"
-                              title="Assign owner"
-                            >
-                              <User className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              data-testid={`delete-todo-${todo.id}`}
-                              onClick={() => handleDeleteTodo(todo.id)}
-                              variant="ghost"
-                              size="sm"
-                              className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
+                            <div className="flex items-center gap-1">
+                              <Button
+                                data-testid={`add-expense-${todo.id}`}
+                                onClick={() => {
+                                  setSelectedTodo(todo);
+                                  setShowExpenseDialog(true);
+                                }}
+                                variant="ghost"
+                                size="sm"
+                                className="text-[#E36414] hover:text-[#E36414] hover:bg-[#E36414]/5 rounded-lg"
+                                title="Add expense"
+                              >
+                                <Receipt className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                data-testid={`assign-owner-${todo.id}`}
+                                onClick={() => {
+                                  setSelectedTodo(todo);
+                                  setOwnerInput(todo.owner || '');
+                                  setShowOwnerDialog(true);
+                                }}
+                                variant="ghost"
+                                size="sm"
+                                className="text-[#718096] hover:text-[#0F4C5C] hover:bg-[#0F4C5C]/5 rounded-lg"
+                                title="Assign owner"
+                              >
+                                <User className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                data-testid={`delete-todo-${todo.id}`}
+                                onClick={() => handleDeleteTodo(todo.id)}
+                                variant="ghost"
+                                size="sm"
+                                className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
