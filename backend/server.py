@@ -239,8 +239,8 @@ async def delete_document(trip_id: str, document_id: str):
     return result
 
 @api_router.get("/trips", response_model=List[Trip])
-async def get_trips():
-    trips = await db.trips.find({}, {"_id": 0}).to_list(1000)
+async def get_trips(skip: int = 0, limit: int = 100):
+    trips = await db.trips.find({}, {"_id": 0}).skip(skip).limit(limit).to_list(limit)
     return trips
 
 async def fetch_destination_image(trip_id: str, destination: str):
