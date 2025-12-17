@@ -133,7 +133,7 @@ async def root():
 async def migrate_expenses():
     """Add category field to existing expenses"""
     try:
-        trips = await db.trips.find({}).to_list(1000)
+        trips = await db.trips.find({}, {"_id": 0, "id": 1, "todos": 1}).limit(100).to_list(100)
         updated_count = 0
         
         for trip in trips:
