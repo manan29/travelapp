@@ -254,7 +254,7 @@ async def fetch_destination_image(trip_id: str, destination: str):
                     "per_page": 1,
                     "orientation": "landscape"
                 },
-                headers={"Authorization": "Client-ID VZe803cC7omOrFyFoKVJxM_ynW8XW3QQATn8jTPgTms"}
+                headers={"Authorization": f"Client-ID {os.environ.get('UNSPLASH_API_KEY', 'VZe803cC7omOrFyFoKVJxM_ynW8XW3QQATn8jTPgTms')}"}
             )
             
             if response.status_code == 200:
