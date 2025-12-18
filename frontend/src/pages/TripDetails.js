@@ -165,6 +165,38 @@ const TripDetails = () => {
     }
   };
 
+  const handleScanBill = async () => {
+    if (!billFile) return;
+    
+    setScanningBill(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', billFile);
+
+      const response = await axios.post(`${API}/trips/${tripId}/scan-bill`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      // Auto-populate form with extracted data
+      if (response.data.amount) {
+        setExpenseData(prev => ({
+          ...prev,
+          amount: response.data.amount,
+          description: response.data.description || prev.description,
+          category: response.data.category || prev.category
+        }));
+        toast.success('Bill scanned! Review the details below.');
+      } else {
+        toast.warning('Could not extract expense details. Please enter manually.');
+      }
+    } catch (error) {
+      toast.error('Failed to scan bill');
+    } finally {
+      setScanningBill(false);
+      setBillFile(null);
+    }
+  };
+
   const handleAddExpense = async (e) => {
     e.preventDefault();
     if (!selectedTodo || !expenseData.amount || !expenseData.description) return;
@@ -185,6 +217,7 @@ const TripDetails = () => {
         category: 'Food & Dining',
         date: new Date().toISOString().split('T')[0]
       });
+      setBillFile(null);
       setShowExpenseDialog(false);
       toast.success('Expense added to task');
     } catch (error) {
