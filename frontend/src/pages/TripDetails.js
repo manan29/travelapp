@@ -32,6 +32,8 @@ const TripDetails = () => {
     category: 'Food & Dining',
     date: new Date().toISOString().split('T')[0]
   });
+  const [billFile, setBillFile] = useState(null);
+  const [scanningBill, setScanningBill] = useState(false);
   const [showOwnerDialog, setShowOwnerDialog] = useState(false);
   const [ownerInput, setOwnerInput] = useState('');
   const [showDocumentPanel, setShowDocumentPanel] = useState(false);
