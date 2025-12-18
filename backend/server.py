@@ -288,6 +288,77 @@ async def trigger_image_fetch(trip_id: str, background_tasks: BackgroundTasks):
     background_tasks.add_task(fetch_destination_image, trip_id, trip["destination"])
     return {"message": "Image fetch triggered"}
 
+@api_router.post("/trips/{trip_id}/scan-bill")
+async def scan_bill(trip_id: str, file: UploadFile = File(...)):
+    try:
+        # Save uploaded file temporarily
+        upload_dir = Path("/app/backend/uploads/temp")
+        upload_dir.mkdir(exist_ok=True, parents=True)
+        
+        file_extension = Path(file.filename).suffix
+        temp_filename = f"{uuid.uuid4()}{file_extension}"
+        temp_path = upload_dir / temp_filename
+        
+        with temp_path.open("wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
+        # Use LLM to extract expense information
+        api_key = os.environ.get('EMERGENT_LLM_KEY')
+        if not api_key:
+            raise HTTPException(status_code=500, detail="API key not configured")
+        
+        chat = LlmChat(
+            api_key=api_key,
+            session_id=str(uuid.uuid4()),
+            system_message="You are a receipt/bill scanner. Extract expense information and return ONLY valid JSON."
+        )
+        chat.with_model("anthropic", "claude-4-sonnet-20250514")
+        
+        # Read file as base64 for vision API
+        import base64
+        with open(temp_path, "rb") as img_file:
+            img_data = base64.b64encode(img_file.read()).decode('utf-8')
+        
+        prompt = """Analyze this receipt/bill image and extract:
+1. Total amount (number only, no currency symbols)
+2. Merchant/vendor name or item description
+3. Most appropriate category from: Food & Dining, Local Transport, Activities & Tours, Shopping, Accommodation, Flights, Visa & Documents, Insurance, Currency Exchange, Other
+
+Return ONLY a JSON object in this exact format:
+{"amount": 1250.50, "description": "Dinner at Thai Restaurant", "category": "Food & Dining"}
+
+If you cannot read the receipt, return: {"amount": null, "description": null, "category": null}"""
+        
+        user_message = UserMessage(
+            text=prompt,
+            media=[{"type": "image", "data": img_data, "media_type": f"image/{file_extension[1:]}"} if file_extension in ['.jpg', '.jpeg', '.png'] else None]
+        )
+        
+        response = await chat.send_message(user_message)
+        
+        # Clean up temp file
+        temp_path.unlink()
+        
+        # Parse JSON response
+        import json
+        try:
+            # Extract JSON from response
+            response_text = response.strip()
+            if "```json" in response_text:
+                response_text = response_text.split("```json")[1].split("```")[0].strip()
+            elif "```" in response_text:
+                response_text = response_text.split("```")[1].split("```")[0].strip()
+            
+            expense_data = json.loads(response_text)
+            return expense_data
+        except json.JSONDecodeError:
+            logging.error(f"Failed to parse LLM response: {response}")
+            return {"amount": None, "description": None, "category": None}
+            
+    except Exception as e:
+        logging.error(f"Error scanning bill: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Failed to scan bill: {str(e)}")
+
 @api_router.get("/trips/{trip_id}", response_model=Trip)
 async def get_trip(trip_id: str):
     trip = await db.trips.find_one({"id": trip_id}, {"_id": 0})
