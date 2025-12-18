@@ -1020,7 +1020,7 @@ const TripDetails = () => {
 
       {/* Add Expense Dialog */}
       <Dialog open={showExpenseDialog} onOpenChange={setShowExpenseDialog}>
-        <DialogContent className="sm:max-w-[500px] bg-white rounded-2xl">
+        <DialogContent className="sm:max-w-[550px] bg-white rounded-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-semibold flex items-center gap-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
               <Receipt className="w-6 h-6 text-[#E36414]" />
@@ -1033,7 +1033,55 @@ const TripDetails = () => {
               <p className="text-sm text-[#0C4A6E]">{selectedTodo.text}</p>
             </div>
           )}
-          <form onSubmit={handleAddExpense} className="space-y-4 mt-4">
+          
+          {/* Bill Scanner Section */}
+          <div className="mt-4 p-4 border-2 border-dashed border-[#FF6B35]/30 rounded-xl bg-[#FF6B35]/5">
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-10 h-10 bg-[#FF6B35]/10 rounded-lg flex items-center justify-center">
+                <ImageIcon className="w-5 h-5 text-[#FF6B35]" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h4 className="font-semibold text-[#1A202C] mb-1">Scan Receipt (Optional)</h4>
+                <p className="text-xs text-[#718096] mb-3">Upload a photo of your bill/receipt to auto-fill details</p>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setBillFile(e.target.files[0])}
+                    className="text-sm file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-sm file:font-medium file:bg-[#FF6B35] file:text-white hover:file:bg-[#F7931E] file:cursor-pointer"
+                  />
+                  {billFile && (
+                    <Button
+                      type="button"
+                      onClick={handleScanBill}
+                      disabled={scanningBill}
+                      className="bg-[#FF6B35] hover:bg-[#F7931E] text-white rounded-lg h-9 px-4 text-sm"
+                    >
+                      {scanningBill ? (
+                        <>
+                          <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                          Scanning...
+                        </>
+                      ) : (
+                        'Scan Bill'
+                      )}
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-gray-200" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-2 text-[#718096]">Or enter manually</span>
+            </div>
+          </div>
+
+          <form onSubmit={handleAddExpense} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="expense-amount">Amount (₹)</Label>
